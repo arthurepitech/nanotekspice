@@ -1,0 +1,28 @@
+/*
+** EPITECH PROJECT, 2024
+** NanoTekSpice
+** File description:
+** Circuit
+*/
+
+#pragma once
+
+#include "IComponent.hpp"
+#include <string>
+#include <memory>
+
+namespace nts {
+
+    class Circuit {
+        public:
+            Circuit() = default;
+            void addComponent(const std::string& name, std::unique_ptr<IComponent> component);
+            IComponent* getComponent(const std::string& name) const;
+            void createLink(const std::string& name1, std::size_t pin1, const std::string& name2, std::size_t pin2);
+            void simulate(std::size_t tick);
+            void dump() const;
+
+        private:
+            std::unordered_map<std::string, std::unique_ptr<IComponent>> components;
+    };
+}

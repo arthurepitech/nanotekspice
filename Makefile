@@ -129,6 +129,78 @@ nanotekspice/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/build
 .PHONY : nanotekspice/fast
 
+src/components/AComponent.o: src/components/AComponent.cpp.o
+.PHONY : src/components/AComponent.o
+
+# target to build an object file
+src/components/AComponent.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/AComponent.cpp.o
+.PHONY : src/components/AComponent.cpp.o
+
+src/components/AComponent.i: src/components/AComponent.cpp.i
+.PHONY : src/components/AComponent.i
+
+# target to preprocess a source file
+src/components/AComponent.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/AComponent.cpp.i
+.PHONY : src/components/AComponent.cpp.i
+
+src/components/AComponent.s: src/components/AComponent.cpp.s
+.PHONY : src/components/AComponent.s
+
+# target to generate assembly for a file
+src/components/AComponent.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/AComponent.cpp.s
+.PHONY : src/components/AComponent.cpp.s
+
+src/components/AndGate.o: src/components/AndGate.cpp.o
+.PHONY : src/components/AndGate.o
+
+# target to build an object file
+src/components/AndGate.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/AndGate.cpp.o
+.PHONY : src/components/AndGate.cpp.o
+
+src/components/AndGate.i: src/components/AndGate.cpp.i
+.PHONY : src/components/AndGate.i
+
+# target to preprocess a source file
+src/components/AndGate.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/AndGate.cpp.i
+.PHONY : src/components/AndGate.cpp.i
+
+src/components/AndGate.s: src/components/AndGate.cpp.s
+.PHONY : src/components/AndGate.s
+
+# target to generate assembly for a file
+src/components/AndGate.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/AndGate.cpp.s
+.PHONY : src/components/AndGate.cpp.s
+
+src/components/Circuit.o: src/components/Circuit.cpp.o
+.PHONY : src/components/Circuit.o
+
+# target to build an object file
+src/components/Circuit.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/Circuit.cpp.o
+.PHONY : src/components/Circuit.cpp.o
+
+src/components/Circuit.i: src/components/Circuit.cpp.i
+.PHONY : src/components/Circuit.i
+
+# target to preprocess a source file
+src/components/Circuit.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/Circuit.cpp.i
+.PHONY : src/components/Circuit.cpp.i
+
+src/components/Circuit.s: src/components/Circuit.cpp.s
+.PHONY : src/components/Circuit.s
+
+# target to generate assembly for a file
+src/components/Circuit.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/Circuit.cpp.s
+.PHONY : src/components/Circuit.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -186,6 +258,15 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... nanotekspice"
+	@echo "... src/components/AComponent.o"
+	@echo "... src/components/AComponent.i"
+	@echo "... src/components/AComponent.s"
+	@echo "... src/components/AndGate.o"
+	@echo "... src/components/AndGate.i"
+	@echo "... src/components/AndGate.s"
+	@echo "... src/components/Circuit.o"
+	@echo "... src/components/Circuit.i"
+	@echo "... src/components/Circuit.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

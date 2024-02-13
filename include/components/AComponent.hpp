@@ -1,0 +1,26 @@
+/*
+** EPITECH PROJECT, 2024
+** NanoTekSpice
+** File description:
+** AComponent
+*/
+
+#pragma once
+
+#include "IComponent.hpp"
+#include <map>
+
+namespace nts {
+
+    class AComponent : public IComponent {
+        public:
+            AComponent(std::size_t nbPins);
+            virtual ~AComponent() override;
+            void setLink(std::size_t pin, IComponent &other, std::size_t otherPin) override;
+            virtual void dump() const override;
+
+        protected:
+            std::map<std::size_t, std::pair<IComponent *, std::size_t>> _links;
+            std::vector<Tristate> _pins;
+    };
+}
