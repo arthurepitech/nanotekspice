@@ -5,7 +5,7 @@
 ** ErrorManager
 */
 
-#include "ErrorManager.hpp"
+#include "../include/ErrorManager.hpp"
 
 #include <iostream>
 #include <stdexcept>

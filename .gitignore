@@ -7,3 +7,4 @@ CMakeCache.txt
 CMakeFiles/*
 .DS_Store
 nanotekspice
+compile_commands.json

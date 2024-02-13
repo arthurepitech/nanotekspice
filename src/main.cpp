@@ -5,9 +5,9 @@
 ** main
 */
 
-#include "Parser.hpp"
-#include "ErrorManager.hpp"
-#include "Circuit.hpp"
+#include "../include/Parser.hpp"
+#include "../include/ErrorManager.hpp"
+#include "../include/Circuit.hpp"
 #include <iostream>
 
 int main(int argc, char** argv) {
