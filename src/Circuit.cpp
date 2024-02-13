@@ -5,7 +5,7 @@
 ** Circuit
 */
 
-#include "../../include/components/Circuit.hpp"
+#include "../include/Circuit.hpp"
 #include <iostream>
 #include <exception>
 

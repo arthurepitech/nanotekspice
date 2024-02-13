@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "IComponent.hpp"
+#include "components/IComponent.hpp"
 #include <string>
 #include <memory>
 
