@@ -28,5 +28,24 @@ int main(int argc, char** argv) {
         return 84;
     }
 
+    std::string command;
+    while (true) {
+        std::cout << "> ";
+        std::getline(std::cin, command);
+
+        if (command == "exit" || std::cin.eof()) {
+            break;
+        } else if (command == "simulate") {
+            circuit.simulate(1);
+        } else if (command == "display") {
+        } else if (command == "dump") {
+            circuit.dump();
+        } else if (command == "loop") {
+            std::cout << "loop" << std::endl;
+        } else {
+            std::cout << "Unknown command" << std::endl;
+        }
+    }
+
     return 0;
 }
