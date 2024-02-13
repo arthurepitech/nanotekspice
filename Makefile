@@ -129,6 +129,78 @@ nanotekspice/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/build
 .PHONY : nanotekspice/fast
 
+src/Circuit.o: src/Circuit.cpp.o
+.PHONY : src/Circuit.o
+
+# target to build an object file
+src/Circuit.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/Circuit.cpp.o
+.PHONY : src/Circuit.cpp.o
+
+src/Circuit.i: src/Circuit.cpp.i
+.PHONY : src/Circuit.i
+
+# target to preprocess a source file
+src/Circuit.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/Circuit.cpp.i
+.PHONY : src/Circuit.cpp.i
+
+src/Circuit.s: src/Circuit.cpp.s
+.PHONY : src/Circuit.s
+
+# target to generate assembly for a file
+src/Circuit.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/Circuit.cpp.s
+.PHONY : src/Circuit.cpp.s
+
+src/ErrorManager.o: src/ErrorManager.cpp.o
+.PHONY : src/ErrorManager.o
+
+# target to build an object file
+src/ErrorManager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/ErrorManager.cpp.o
+.PHONY : src/ErrorManager.cpp.o
+
+src/ErrorManager.i: src/ErrorManager.cpp.i
+.PHONY : src/ErrorManager.i
+
+# target to preprocess a source file
+src/ErrorManager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/ErrorManager.cpp.i
+.PHONY : src/ErrorManager.cpp.i
+
+src/ErrorManager.s: src/ErrorManager.cpp.s
+.PHONY : src/ErrorManager.s
+
+# target to generate assembly for a file
+src/ErrorManager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/ErrorManager.cpp.s
+.PHONY : src/ErrorManager.cpp.s
+
+src/Parser.o: src/Parser.cpp.o
+.PHONY : src/Parser.o
+
+# target to build an object file
+src/Parser.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/Parser.cpp.o
+.PHONY : src/Parser.cpp.o
+
+src/Parser.i: src/Parser.cpp.i
+.PHONY : src/Parser.i
+
+# target to preprocess a source file
+src/Parser.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/Parser.cpp.i
+.PHONY : src/Parser.cpp.i
+
+src/Parser.s: src/Parser.cpp.s
+.PHONY : src/Parser.s
+
+# target to generate assembly for a file
+src/Parser.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/Parser.cpp.s
+.PHONY : src/Parser.cpp.s
+
 src/components/AComponent.o: src/components/AComponent.cpp.o
 .PHONY : src/components/AComponent.o
 
@@ -177,29 +249,29 @@ src/components/AndGate.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/AndGate.cpp.s
 .PHONY : src/components/AndGate.cpp.s
 
-src/components/Circuit.o: src/components/Circuit.cpp.o
-.PHONY : src/components/Circuit.o
+src/components/OrGate.o: src/components/OrGate.cpp.o
+.PHONY : src/components/OrGate.o
 
 # target to build an object file
-src/components/Circuit.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/Circuit.cpp.o
-.PHONY : src/components/Circuit.cpp.o
+src/components/OrGate.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/OrGate.cpp.o
+.PHONY : src/components/OrGate.cpp.o
 
-src/components/Circuit.i: src/components/Circuit.cpp.i
-.PHONY : src/components/Circuit.i
+src/components/OrGate.i: src/components/OrGate.cpp.i
+.PHONY : src/components/OrGate.i
 
 # target to preprocess a source file
-src/components/Circuit.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/Circuit.cpp.i
-.PHONY : src/components/Circuit.cpp.i
+src/components/OrGate.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/OrGate.cpp.i
+.PHONY : src/components/OrGate.cpp.i
 
-src/components/Circuit.s: src/components/Circuit.cpp.s
-.PHONY : src/components/Circuit.s
+src/components/OrGate.s: src/components/OrGate.cpp.s
+.PHONY : src/components/OrGate.s
 
 # target to generate assembly for a file
-src/components/Circuit.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/Circuit.cpp.s
-.PHONY : src/components/Circuit.cpp.s
+src/components/OrGate.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/components/OrGate.cpp.s
+.PHONY : src/components/OrGate.cpp.s
 
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
@@ -225,30 +297,6 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
-src/nanotekspice.o: src/nanotekspice.cpp.o
-.PHONY : src/nanotekspice.o
-
-# target to build an object file
-src/nanotekspice.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/nanotekspice.cpp.o
-.PHONY : src/nanotekspice.cpp.o
-
-src/nanotekspice.i: src/nanotekspice.cpp.i
-.PHONY : src/nanotekspice.i
-
-# target to preprocess a source file
-src/nanotekspice.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/nanotekspice.cpp.i
-.PHONY : src/nanotekspice.cpp.i
-
-src/nanotekspice.s: src/nanotekspice.cpp.s
-.PHONY : src/nanotekspice.s
-
-# target to generate assembly for a file
-src/nanotekspice.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nanotekspice.dir/build.make CMakeFiles/nanotekspice.dir/src/nanotekspice.cpp.s
-.PHONY : src/nanotekspice.cpp.s
-
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -258,21 +306,27 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... nanotekspice"
+	@echo "... src/Circuit.o"
+	@echo "... src/Circuit.i"
+	@echo "... src/Circuit.s"
+	@echo "... src/ErrorManager.o"
+	@echo "... src/ErrorManager.i"
+	@echo "... src/ErrorManager.s"
+	@echo "... src/Parser.o"
+	@echo "... src/Parser.i"
+	@echo "... src/Parser.s"
 	@echo "... src/components/AComponent.o"
 	@echo "... src/components/AComponent.i"
 	@echo "... src/components/AComponent.s"
 	@echo "... src/components/AndGate.o"
 	@echo "... src/components/AndGate.i"
 	@echo "... src/components/AndGate.s"
-	@echo "... src/components/Circuit.o"
-	@echo "... src/components/Circuit.i"
-	@echo "... src/components/Circuit.s"
+	@echo "... src/components/OrGate.o"
+	@echo "... src/components/OrGate.i"
+	@echo "... src/components/OrGate.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
-	@echo "... src/nanotekspice.o"
-	@echo "... src/nanotekspice.i"
-	@echo "... src/nanotekspice.s"
 .PHONY : help
 
 

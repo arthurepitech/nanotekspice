@@ -1,0 +1,31 @@
+/*
+** EPITECH PROJECT, 2024
+** NanoTekSpice
+** File description:
+** Parser
+*/
+
+#include "../include/Parser.hpp"
+#include <fstream>
+#include <sstream>
+#include <iostream>
+
+Parser::Parser(nts::Circuit& circuit, ErrorManager& errorManager)
+    : circuit(circuit), errorManager(errorManager) {
+
+}
+
+void Parser::parseFile(const std::string& filepath) {
+    std::ifstream file(filepath);
+    if (!file.is_open()) {
+        errorManager.addError("Cannot open file: " + filepath);
+        return;
+    }
+
+    std::string line;
+    while (getline(file, line)) {
+        std::istringstream iss(line);
+        if (line.empty() || line[0] == '#')
+            continue;
+    }
+}
