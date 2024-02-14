@@ -16,6 +16,8 @@ class Parser {
     public:
         Parser(nts::Circuit& circuit, ErrorManager& errorManager);
         void parseFile(const std::string& filepath);
+        void parseChipsets(std::ifstream& file);
+        void parseLinks(std::ifstream& file);
 
     private:
         nts::Circuit& circuit;

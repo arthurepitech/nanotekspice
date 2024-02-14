@@ -28,7 +28,14 @@ void Parser::parseFile(const std::string& filepath) {
     std::string line;
     while (getline(file, line)) {
         std::istringstream iss(line);
-        if (line.empty() || line[0] == '#')
+        if (line.empty() || line[0] == '#') {
             continue;
+        } else if(line.find(".chipsets:") != std::string::npos) {
+            parseChipsets(file);
+        } else if(line.find(".links:") != std::string::npos) {
+            parseLinks(file);
+        } else {
+            errorManager.addError("Unknown section: " + line);
+        }
     }
 }
