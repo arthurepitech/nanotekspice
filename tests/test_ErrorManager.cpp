@@ -50,5 +50,12 @@ Test(error_manager, wrong_extension) {
     ErrorManager manager;
     std::string filepath = "test.txt";
 
-    cr_assert_throw(manager.wrongExtension(filepath), std::runtime_error, "wrongExtension devrait lancer une exception.");
+    cr_assert_eq(manager.wrongExtension(filepath), true, "wrongExtension devrait lancer une exception.");
+}
+
+Test(error_manager, wrong_filepath_size) {
+    ErrorManager manager;
+    std::string filepath = "tes";
+
+    cr_assert_eq(manager.wrongExtension(filepath), true, "wrongExtension devrait lancer une exception.");
 }
