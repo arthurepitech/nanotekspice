@@ -15,7 +15,8 @@ class ErrorManager {
         void addError(const std::string& error);
         bool hasErrors() const;
         void throwErrorIfAny() const;
-    
+        bool wrongExtension(const std::string& filepath);
+
     private:
         std::vector<std::string> errors;
 };

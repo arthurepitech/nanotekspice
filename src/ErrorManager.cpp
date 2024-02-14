@@ -27,3 +27,9 @@ void ErrorManager::throwErrorIfAny() const {
         throw std::runtime_error("Configuration errors detected.");
     }
 }
+
+bool ErrorManager::wrongExtension(const std::string& filepath) {
+    if (filepath.size() < 4 || filepath.substr(filepath.size() - 4) != ".nts")
+        return true;
+    return false;
+}

@@ -9,6 +9,7 @@
 
 #include "IComponent.hpp"
 #include <map>
+#include <vector>
 
 namespace nts {
 

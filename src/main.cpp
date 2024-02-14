@@ -11,7 +11,7 @@
 #include <iostream>
 
 int main(int argc, char** argv) {
-    if (argc < 2) {
+    if (argc != 2) {
         std::cerr << "Usage: " << argv[0] << " [configuration_file]" << std::endl;
         return 84;
     }
@@ -27,7 +27,6 @@ int main(int argc, char** argv) {
         std::cerr << "Error: " << e.what() << std::endl;
         return 84;
     }
-
     std::string command;
     while (true) {
         std::cout << "> ";

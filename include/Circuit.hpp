@@ -10,6 +10,7 @@
 #include "components/IComponent.hpp"
 #include <string>
 #include <memory>
+#include <unordered_map>
 
 namespace nts {
 

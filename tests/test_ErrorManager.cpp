@@ -45,3 +45,10 @@ Test(error_manager, throw_errors) {
 
     cr_assert_throw(manager.throwErrorIfAny(), std::runtime_error, "throwErrorIfAny devrait lancer une exception quand une erreur a été ajoutée.");
 }
+
+Test(error_manager, wrong_extension) {
+    ErrorManager manager;
+    std::string filepath = "test.txt";
+
+    cr_assert_throw(manager.wrongExtension(filepath), std::runtime_error, "wrongExtension devrait lancer une exception.");
+}

@@ -6,13 +6,13 @@
 */
 
 #include "../include/Parser.hpp"
+#include "../include/ErrorManager.hpp"
 #include <fstream>
 #include <sstream>
 #include <iostream>
 
 Parser::Parser(nts::Circuit& circuit, ErrorManager& errorManager)
     : circuit(circuit), errorManager(errorManager) {
-
 }
 
 void Parser::parseFile(const std::string& filepath) {
@@ -21,7 +21,10 @@ void Parser::parseFile(const std::string& filepath) {
         errorManager.addError("Cannot open file: " + filepath);
         return;
     }
-
+    if (errorManager.wrongExtension(filepath)) {
+        errorManager.addError(filepath + " is not a .nts file.");
+        return;
+    }
     std::string line;
     while (getline(file, line)) {
         std::istringstream iss(line);
