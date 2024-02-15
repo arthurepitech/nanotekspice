@@ -16,8 +16,8 @@ Parser::Parser(nts::Circuit& circuit, ErrorManager& errorManager)
 }
 
 void Parser::parseFile(const std::string& filepath) {
-    std::ifstream file(filepath);
-    if (!file.is_open()) {
+    std::ifstream file(filepath), filetmp(filepath);
+    if (!file.is_open() || !filetmp.is_open()) {
         errorManager.addError("Cannot open file: " + filepath);
         return;
     }
@@ -25,17 +25,69 @@ void Parser::parseFile(const std::string& filepath) {
         errorManager.addError(filepath + " is not a .nts file.");
         return;
     }
-    std::string line;
+    std::string line, linetmp;
     while (getline(file, line)) {
-        std::istringstream iss(line);
+        if (line.empty() || line[0] == '#')
+            continue;
+        if (line.find(".chipsets:") != std::string::npos)
+            parseChipsets(file);
+    }
+    while (getline(filetmp, linetmp)) {
+        if (linetmp.empty() || linetmp[0] == '#')
+            continue;
+        if (linetmp.find(".links:") != std::string::npos)
+            parseLinks(filetmp);
+    }
+}
+
+void Parser::parseChipsets(std::ifstream& file) {
+    std::string line;
+    while (getline(file, line) && line.find(".links:") == std::string::npos) {
         if (line.empty() || line[0] == '#') {
             continue;
-        } else if(line.find(".chipsets:") != std::string::npos) {
-            parseChipsets(file);
-        } else if(line.find(".links:") != std::string::npos) {
-            parseLinks(file);
-        } else {
-            errorManager.addError("Unknown section: " + line);
+        } else if (line.find(".links:") != std::string::npos) {
+            file.seekg(-line.length(), std::ios::cur);
+            return;
+        }
+        std::istringstream iss(line);
+        std::string name, type;
+        iss >> type >> name;
+        if (name.empty() || type.empty()) {
+            errorManager.addError("Invalid line: " + line);
+            continue;
+        }
+        if (circuit.getComponent(name) != nullptr) {
+            errorManager.addError("Component name '" + name + "' is already used.");
+            continue;
+        }
+        try {
+            auto component = nts::ComponentFactory::createComponent(type);
+            circuit.addComponent(name, std::move(component));
+        } catch (const std::exception& e) {
+            errorManager.addError(e.what());
+        }
+    }
+}
+
+void Parser::parseLinks(std::ifstream& file) {
+    std::string line;
+    while (getline(file, line)) {
+        if (line.empty() || line[0] == '#')
+            continue;
+        std::istringstream iss(line);
+        std::string name1, pin1, name2, pin2;
+        std::getline(iss, name1, ':');
+        std::getline(iss, pin1, ' ');
+        std::getline(iss, name2, ':');
+        std::getline(iss, pin2);
+        if (name1.empty() || pin1.empty() || name2.empty() || pin2.empty()) {
+            errorManager.addError("Invalid line: " + line);
+            continue;
+        }
+        try {
+            circuit.createLink(name1, std::stoi(pin1), name2, std::stoi(pin2));
+        } catch (const std::exception& e) {
+            errorManager.addError(e.what());
         }
     }
 }

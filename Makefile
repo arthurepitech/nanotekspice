@@ -12,9 +12,15 @@ TEST_NAME	=	unit_tests
 SRC			=	src/Circuit.cpp					\
 				src/ErrorManager.cpp			\
 				src/Parser.cpp					\
+				src/components/ComponentFactory.cpp	\
 				src/components/AComponent.cpp	\
 				src/components/AndGate.cpp		\
 				src/components/OrGate.cpp		\
+				src/components/NotGate.cpp		\
+				src/components/XorGate.cpp		\
+				src/components/Input.cpp		\
+				src/components/Output.cpp		\
+				src/components/Clock.cpp		\
 
 TEST_SRC	=	tests/test_AComponent.cpp		\
 				tests/test_AndGate.cpp			\
@@ -31,7 +37,7 @@ COV_DIR		=	tests/gcovr
 all: $(NAME)
 
 $(NAME):
-	$(CPP) -o $(NAME) src/main.cpp $(SRC) $(CPPFLAGS) -I./include -I./src
+	$(CPP) -o $(NAME) src/main.cpp $(SRC) $(CPPFLAGS) -I./include 
 
 clean:
 	@rm -f $(NAME)

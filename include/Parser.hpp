@@ -9,6 +9,7 @@
 
 #include "Circuit.hpp"
 #include "ErrorManager.hpp"
+#include "components/ComponentFactory.hpp"
 
 #include <string>
 
