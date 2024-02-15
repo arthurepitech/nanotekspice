@@ -16,9 +16,13 @@ namespace nts {
     class AComponent : public IComponent {
         public:
             AComponent(std::size_t nbPins);
-            virtual ~AComponent() override;
+            ~AComponent() override;
+            void simulate(std::size_t tick) override = 0;
+            Tristate compute(std::size_t pin) override = 0;
             void setLink(std::size_t pin, IComponent &other, std::size_t otherPin) override;
-            virtual void dump() const override;
+            void getLink(std::size_t pin) const override;
+            void dump() const override;
+            void dumpLinks() const;
 
         protected:
             std::map<std::size_t, std::pair<IComponent *, std::size_t>> _links;

@@ -26,8 +26,14 @@ namespace nts {
             throw std::out_of_range("Pin out of range");
     }
 
+    void AComponent::getLink(std::size_t pin) const {
+        if (_links.find(pin) != _links.end()) {
+            std::cout << "Pin " << pin << " is linked to ";
+            _links.at(pin).first->dump();
+        }
+    }
+
     void AComponent::dump() const {
-        std::cout << "Component " << typeid(*this).name() << std::endl;
         for (std::size_t i = 0; i < _pins.size(); ++i) {
             std::cout << " Pin " << i + 1 << ": ";
             switch (_pins[i]) {
@@ -45,4 +51,10 @@ namespace nts {
         }
     }
 
+    void AComponent::dumpLinks() const {
+        for (const auto& [pin, link] : _links) {
+            std::cout << "Pin " << pin << " is linked to ";
+            link.first->dump();
+        }
+    }
 }
