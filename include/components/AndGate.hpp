@@ -7,18 +7,14 @@
 
 #pragma once
 
-#include "IComponent.hpp"
+#include "AComponent.hpp"
 
 namespace nts {
-
-    class AndGate : public IComponent {
+    class AndGate : public AComponent {
         public:
-            AndGate() = default;
-            virtual ~AndGate() override = default;
-
-            virtual void simulate(std::size_t tick) override;
-            virtual Tristate compute(std::size_t pin) override;
-            virtual void setLink(std::size_t pin, IComponent &other, std::size_t otherPin) override;
-            virtual void dump() const override;
+            AndGate();
+            ~AndGate() override;
+            Tristate compute(std::size_t pin) override;
+            void simulate(std::size_t tick) override;
     };
 }

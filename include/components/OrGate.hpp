@@ -6,18 +6,15 @@
 */
 
 #pragma once
-#include "IComponent.hpp"
+
+#include "AComponent.hpp"
 
 namespace nts {
-
-    class OrGate : public IComponent {
+    class OrGate : public AComponent {
         public:
-            OrGate() = default;
-            virtual ~OrGate() override = default;
-
-            virtual void simulate(std::size_t tick) override;
-            virtual Tristate compute(std::size_t pin) override;
-            virtual void setLink(std::size_t pin, IComponent &other, std::size_t otherPin) override;
-            virtual void dump() const override;
+            OrGate();
+            ~OrGate() override;
+            Tristate compute(std::size_t pin) override;
+            void simulate(std::size_t tick) override;
     };
 }
