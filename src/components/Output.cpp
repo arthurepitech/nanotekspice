@@ -16,8 +16,11 @@ Output::~Output() {
 }
 
 Tristate Output::compute(std::size_t pin) {
-    (void)pin;
-    return Undefined;
+    return this->_pins[pin];
+}
+
+void Output::setValue(Tristate value) {
+    this->_pins[0] = value;
 }
 
 void Output::simulate(std::size_t tick) {
