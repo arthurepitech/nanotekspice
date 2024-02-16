@@ -26,8 +26,8 @@ Tristate AndGate::compute(std::size_t pin) {
         return Tristate::Undefined;
     }
 
-    Tristate state1 = _links[1].first->compute(_links[1].second);
-    Tristate state2 = _links[2].first->compute(_links[2].second);
+    Tristate state1 = this->getPin(1);
+    Tristate state2 = this->getPin(2);
 
     if (state1 == Tristate::False || state2 == Tristate::False) {
         return Tristate::False;
@@ -40,5 +40,5 @@ Tristate AndGate::compute(std::size_t pin) {
 
 void AndGate::simulate(std::size_t tick) {
     for (std::size_t i = 0; i < tick; i++)
-        this->compute(3);
+        this->_pins[2] = this->compute(3);
 }
