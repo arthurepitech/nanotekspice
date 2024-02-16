@@ -19,21 +19,20 @@ namespace nts {
 
     IComponent* Circuit::getComponent(const std::string& name) const {
         auto it = components.find(name);
-        if (it != components.end()) {
+        if (it != components.end())
             return it->second.get();
-        }
         return nullptr;
     }
 
     void Circuit::createLink(const std::string& name1, std::size_t pin1, const std::string& name2, std::size_t pin2) {
-        IComponent* comp1 = getComponent(name1);
-        IComponent* comp2 = getComponent(name2);
+        auto component1 = getComponent(name1);
+        auto component2 = getComponent(name2);
 
-        if (comp1 == nullptr || comp2 == nullptr)
-            throw std::runtime_error("Attempting to link non-existing components.");
-
-        comp1->setLink(pin1, *comp2, pin2);
-        comp2->setLink(pin2, *comp1, pin1);
+        if (component1 == nullptr)
+            throw std::runtime_error("Component " + name1 + " not found.");
+        if (component2 == nullptr)
+            throw std::runtime_error("Component " + name2 + " not found.");
+        component1->setLink(pin1, *component2, pin2);
     }
 
     void Circuit::simulate(std::size_t tick) {
