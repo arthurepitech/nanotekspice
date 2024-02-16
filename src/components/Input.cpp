@@ -9,15 +9,18 @@
 
 using namespace nts;
 
-Input::Input() : AComponent(1) {
+Input::Input() : AComponent(1, True) {
 }
 
 Input::~Input() {
 }
 
 Tristate Input::compute(std::size_t pin) {
-    (void)pin;
-    return Undefined;
+    return this->_pins[pin];
+}
+
+void Input::setValue(Tristate value) {
+    this->_pins[0] = value;
 }
 
 void Input::simulate(std::size_t tick) {
