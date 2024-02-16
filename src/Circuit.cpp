@@ -39,9 +39,9 @@ namespace nts {
     }
 
     void Circuit::simulate(std::size_t tick) {
-        for (auto& [name, component] : components) {
+        addTick(tick);
+        for (auto& [name, component] : components)
             component->simulate(tick);
-        }
     }
 
     void Circuit::dump() const {
@@ -49,5 +49,13 @@ namespace nts {
             std::cout << "Component " << name << ":" << std::endl;
             component->dump();
         }
+    }
+
+    void Circuit::addTick(std::size_t tick) {
+        _tick += tick;
+    }
+
+    std::size_t Circuit::getTick() const {
+        return _tick;
     }
 }

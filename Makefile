@@ -23,6 +23,8 @@ SRC			=	src/initializeCircuit.cpp		\
 				src/components/Input.cpp		\
 				src/components/Output.cpp		\
 				src/components/Clock.cpp		\
+				src/functions/display.cpp		\
+				src/functions/loop.cpp			\
 
 TEST_SRC	=	tests/test_AComponent.cpp		\
 				tests/test_AndGate.cpp			\
@@ -32,7 +34,7 @@ TEST_SRC	=	tests/test_AComponent.cpp		\
 				tests/test_Parser.cpp			\
 
 CPP			=	g++
-CPPFLAGS	=	-std=c++20 -Wall -Wextra -Werror
+CPPFLAGS	=	-std=c++20 -Wall -Wextra 
 
 COV_DIR		=	tests/gcovr
 

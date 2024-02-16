@@ -8,6 +8,8 @@
 #include <iostream>
 #include "Circuit.hpp"
 
+void display(nts::Circuit& circuit);
+
 void runCommandLoop(nts::Circuit& circuit) {
     std::string command;
     while (true) {
@@ -19,7 +21,7 @@ void runCommandLoop(nts::Circuit& circuit) {
         } else if (command == "simulate") {
             circuit.simulate(1);
         } else if (command == "display") {
-            // Implement display functionality
+            display(circuit);
         } else if (command == "dump") {
             circuit.dump();
         } else if (command == "loop") {

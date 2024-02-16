@@ -11,7 +11,6 @@
 #include "ErrorManager.hpp"
 #include "Circuit.hpp"
 
-// Function to initialize and parse the circuit from the configuration file
 nts::Circuit initializeCircuit(int argc, char** argv) {
     if (argc != 2) {
         std::cerr << "Usage: " << argv[0] << " [configuration_file]" << std::endl;
