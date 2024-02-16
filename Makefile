@@ -9,7 +9,9 @@ NAME 		=	nanotekspice
 
 TEST_NAME	=	unit_tests
 
-SRC			=	src/Circuit.cpp					\
+SRC			=	src/initializeCircuit.cpp		\
+				src/runCommandLoop.cpp			\
+				src/Circuit.cpp					\
 				src/ErrorManager.cpp			\
 				src/Parser.cpp					\
 				src/components/ComponentFactory.cpp	\
