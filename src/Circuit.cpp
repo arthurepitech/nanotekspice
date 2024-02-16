@@ -12,14 +12,14 @@
 namespace nts {
 
     void Circuit::addComponent(const std::string& name, std::unique_ptr<IComponent> component) {
-        if (components.find(name) != components.end())
+        if (_components.find(name) != _components.end())
             throw std::runtime_error("Component name '" + name + "' is already used.");
-        components[name] = std::move(component);
+        _components[name] = std::move(component);
     }
 
     AComponent* Circuit::getComponent(const std::string& name) const {
-        auto it = components.find(name);
-        if (it != components.end()) {
+        auto it = _components.find(name);
+        if (it != _components.end()) {
             return dynamic_cast<AComponent*>(it->second.get());
         }
         return nullptr;
@@ -40,12 +40,12 @@ namespace nts {
 
     void Circuit::simulate(std::size_t tick) {
         addTick(tick);
-        for (auto& [name, component] : components)
+        for (auto& [name, component] : _components)
             component->simulate(tick);
     }
 
     void Circuit::dump() const {
-        for (const auto& [name, component] : components) {
+        for (const auto& [name, component] : _components) {
             std::cout << "Component " << name << ":" << std::endl;
             component->dump();
         }
@@ -59,20 +59,25 @@ namespace nts {
         return _tick;
     }
 
-    std::vector<IComponent*> Circuit::getInputs() const {
-        std::vector<IComponent*> inputs;
-        for (const auto& [name, component] : components) {
-            if (component->getType() == "input")
-                inputs.push_back(component.get());
+    std::vector<std::pair<std::string, nts::Tristate>> Circuit::getInputStates() const {
+        std::vector<std::pair<std::string, nts::Tristate>> inputs;
+        for (const auto& [name, component] : _components) {
+            if (dynamic_cast<AComponent*>(component.get())->getType() == "input"
+                || dynamic_cast<AComponent*>(component.get())->getType() == "clock") {
+                auto state = dynamic_cast<AComponent*>(component.get())->getPin(1);
+                inputs.emplace_back(name, state);
+            }
         }
         return inputs;
     }
 
-    std::vector<IComponent*> Circuit::getOutputs() const {
-        std::vector<IComponent*> outputs;
-        for (const auto& [name, component] : components) {
-            if (component->getType() == "output")
-                outputs.push_back(component.get());
+    std::vector<std::pair<std::string, nts::Tristate>> Circuit::getOutputStates() const {
+        std::vector<std::pair<std::string, nts::Tristate>> outputs;
+        for (const auto& [name, component] : _components) {
+            if (dynamic_cast<AComponent*>(component.get())->getType() == "output") {
+                auto state = dynamic_cast<AComponent*>(component.get())->getPin(1);
+                outputs.emplace_back(name, state);
+            }
         }
         return outputs;
     }

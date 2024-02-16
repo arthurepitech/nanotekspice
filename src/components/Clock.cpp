@@ -10,6 +10,8 @@
 using namespace nts;
 
 Clock::Clock() : AComponent(1) {
+    this->_type = "clock";
+    this->_pins[0] = True;
 }
 
 Clock::~Clock() {
@@ -25,5 +27,5 @@ Tristate Clock::compute(std::size_t pin) {
 
 void Clock::simulate(std::size_t tick) {
     for (std::size_t i = 0; i < tick; i++)
-        this->compute(0);
+        this->compute(1);
 }

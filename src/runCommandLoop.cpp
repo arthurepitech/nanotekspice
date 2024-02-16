@@ -8,7 +8,7 @@
 #include <iostream>
 #include "Circuit.hpp"
 
-void display(nts::Circuit& circuit);
+void display(const nts::Circuit& circuit);
 
 void runCommandLoop(nts::Circuit& circuit) {
     std::string command;
