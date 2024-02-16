@@ -16,6 +16,10 @@ namespace nts {
         : _pins(nbPins, Tristate::Undefined) {
     }
 
+    AComponent::AComponent(std::size_t nbPins, Tristate state)
+        : _pins(nbPins, state) {
+    }
+
     AComponent::~AComponent() {
     }
 

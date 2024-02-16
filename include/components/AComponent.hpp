@@ -10,12 +10,14 @@
 #include "IComponent.hpp"
 #include <map>
 #include <vector>
+#include <iostream>
 
 namespace nts {
 
     class AComponent : public IComponent {
         public:
             AComponent(std::size_t nbPins);
+            AComponent(std::size_t nbPins, Tristate state);
             ~AComponent() override;
             void simulate(std::size_t tick) override = 0;
             Tristate compute(std::size_t pin) override = 0;
