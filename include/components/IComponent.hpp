@@ -8,6 +8,7 @@
 #pragma once
 
 #include <cstddef>
+#include <string>
 
 namespace nts {
 
@@ -25,5 +26,6 @@ namespace nts {
             virtual void setLink(std::size_t pin, nts::IComponent &other , std::size_t otherPin) = 0;
             virtual void getLink(std::size_t pin) const = 0;
             virtual void dump() const = 0;
+            virtual std::string getType() const = 0;
     };
 }

@@ -25,6 +25,8 @@ namespace nts {
             void dump() const;
             void addTick(std::size_t tick);
             std::size_t getTick() const;
+            std::vector<nts::IComponent*> getInputs() const;
+            std::vector<nts::IComponent*> getOutputs() const;
         private:
             std::unordered_map<std::string, std::unique_ptr<IComponent>> components;
             std::size_t _tick = 0;

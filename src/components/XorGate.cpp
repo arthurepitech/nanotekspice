@@ -10,6 +10,7 @@
 using namespace nts;
 
 XorGate::XorGate() : AComponent(3) {
+    this->_type = "xor";
 }
 
 XorGate::~XorGate() {

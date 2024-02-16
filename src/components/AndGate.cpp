@@ -10,6 +10,7 @@
 using namespace nts;
 
 AndGate::AndGate() : AComponent(3) {
+    this->_type = "and";
 }
 
 AndGate::~AndGate() {

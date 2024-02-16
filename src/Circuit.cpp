@@ -58,4 +58,22 @@ namespace nts {
     std::size_t Circuit::getTick() const {
         return _tick;
     }
+
+    std::vector<IComponent*> Circuit::getInputs() const {
+        std::vector<IComponent*> inputs;
+        for (const auto& [name, component] : components) {
+            if (component->getType() == "input")
+                inputs.push_back(component.get());
+        }
+        return inputs;
+    }
+
+    std::vector<IComponent*> Circuit::getOutputs() const {
+        std::vector<IComponent*> outputs;
+        for (const auto& [name, component] : components) {
+            if (component->getType() == "output")
+                outputs.push_back(component.get());
+        }
+        return outputs;
+    }
 }

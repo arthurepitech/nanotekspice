@@ -82,4 +82,8 @@ namespace nts {
         else
             throw std::out_of_range("Pin out of range");
     }
+
+    std::string AComponent::getType() const {
+        return _type;
+    }
 }

@@ -10,6 +10,7 @@
 using namespace nts;
 
 Input::Input() : AComponent(1, True) {
+    this->_type = "input";
 }
 
 Input::~Input() {

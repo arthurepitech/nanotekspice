@@ -10,6 +10,7 @@
 using namespace nts;
 
 OrGate::OrGate() : AComponent(3) {
+    this->_type = "or";
 }
 
 OrGate::~OrGate() {

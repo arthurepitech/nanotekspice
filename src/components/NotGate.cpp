@@ -10,6 +10,7 @@
 using namespace nts;
 
 NotGate::NotGate() : AComponent(3) {
+    this->_type = "not";
 }
 
 NotGate::~NotGate() {

@@ -10,6 +10,7 @@
 using namespace nts;
 
 Output::Output() : AComponent(1) {
+    this->_type = "output";
 }
 
 Output::~Output() {
