@@ -30,6 +30,13 @@ namespace nts {
             throw std::out_of_range("Pin out of range");
     }
 
+    void AComponent::setLink(std::size_t pin, AComponent &other, std::size_t otherPin) {
+        if (pin > 0 && pin <= _pins.size())
+            _links[pin] = std::make_pair(&other, otherPin);
+        else
+            throw std::out_of_range("Pin out of range");
+    }
+
     void AComponent::getLink(std::size_t pin) const {
         if (_links.find(pin) != _links.end()) {
             std::cout << "Pin " << pin << " is linked to ";
@@ -60,5 +67,19 @@ namespace nts {
             std::cout << "Pin " << pin << " is linked to ";
             link.first->dump();
         }
+    }
+
+    void AComponent::setPin(std::size_t pin, Tristate state) {
+        if (pin > 0 && pin <= _pins.size())
+            _pins[pin - 1] = state;
+        else
+            throw std::out_of_range("Pin out of range");
+    }
+
+    Tristate AComponent::getPin(std::size_t pin) const {
+        if (pin > 0 && pin <= _pins.size())
+            return _pins[pin - 1];
+        else
+            throw std::out_of_range("Pin out of range");
     }
 }
