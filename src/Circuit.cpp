@@ -17,10 +17,11 @@ namespace nts {
         components[name] = std::move(component);
     }
 
-    IComponent* Circuit::getComponent(const std::string& name) const {
+    AComponent* Circuit::getComponent(const std::string& name) const {
         auto it = components.find(name);
-        if (it != components.end())
-            return it->second.get();
+        if (it != components.end()) {
+            return dynamic_cast<AComponent*>(it->second.get());
+        }
         return nullptr;
     }
 
@@ -33,6 +34,8 @@ namespace nts {
         if (component2 == nullptr)
             throw std::runtime_error("Component " + name2 + " not found.");
         component1->setLink(pin1, *component2, pin2);
+        component2->setLink(pin2, *component1, pin1);
+        component2->setPin(pin2, component1->compute(pin1));
     }
 
     void Circuit::simulate(std::size_t tick) {
