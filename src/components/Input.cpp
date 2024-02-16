@@ -16,7 +16,7 @@ Input::~Input() {
 }
 
 Tristate Input::compute(std::size_t pin) {
-    return this->_pins[pin];
+    return this->_pins[pin - 1];
 }
 
 void Input::setValue(Tristate value) {

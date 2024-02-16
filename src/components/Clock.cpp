@@ -16,9 +16,9 @@ Clock::~Clock() {
 }
 
 Tristate Clock::compute(std::size_t pin) {
-    if (_pins[pin] == True)
+    if (_pins[pin - 1] == True)
         return False;
-    if (_pins[pin] == False)
+    if (_pins[pin - 1] == False)
         return True;
     return Undefined;
 }
