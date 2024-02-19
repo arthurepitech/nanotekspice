@@ -86,6 +86,7 @@ void Parser::parseLinks(std::ifstream& file) {
         }
         try {
             circuit.createLink(name1, std::stoi(pin1), name2, std::stoi(pin2));
+            circuit.getComponent(name2)->setPin(std::stoi(pin2), circuit.getComponent(name1)->getPin(std::stoi(pin1)));
         } catch (const std::exception& e) {
             errorManager.addError(e.what());
         }
