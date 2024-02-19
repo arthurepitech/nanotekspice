@@ -56,7 +56,7 @@ re: fclean all
 
 tests_run:
 	@make clean
-	$(CPP) -o $(TEST_NAME) $(SRC) $(TEST_SRC) -std=c++20 -Wall -Wextra --coverage -lcriterion
+	$(CPP) -o $(TEST_NAME) $(SRC) $(TEST_SRC) -std=c++20 -Wall -Wextra --coverage -lcriterion -I./include
 	./$(TEST_NAME)
 
 gcovr: tests_run
