@@ -11,6 +11,7 @@ using namespace nts;
 
 AndGate::AndGate() : AComponent(3, Undefined) {
     this->_type = "and";
+    this->_outputPin = 3;
 }
 
 AndGate::~AndGate() {
@@ -22,24 +23,21 @@ Tristate AndGate::compute(std::size_t pin) {
         return Undefined;
     }
 
-    Tristate state1 = getPin(1);
-    Tristate state2 = getPin(2);
-
-    if (state1 == False || state2 == False) {
-        setPin(3, False);
+    if (getPin(1) == False || getPin(2) == False) {
+        setPin(_outputPin, False);
         return False;
-    } else if (state1 == True && state2 == True) {
-        setPin(3, True);
+    } else if (getPin(1) == True && getPin(2) == True) {
+        setPin(_outputPin, True);
         return True;
     } else {
-        setPin(3, Undefined);
+        setPin(_outputPin, Undefined);
         return Undefined;
     }
 }
 
 void AndGate::simulate(std::size_t tick) {
     for (std::size_t i = 0; i < tick; i++) {
-        compute(3);
-        updateLinkedPins(Undefined, 3);
+        Tristate result = compute(_outputPin);
+        updateLinkedPins(result, _outputPin);
     }
 }
