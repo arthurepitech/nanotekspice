@@ -27,6 +27,7 @@ namespace nts {
             void dumpLinks() const;
             void setPin(std::size_t pin, Tristate state) override;
             Tristate getPin(std::size_t pin) const override;
+            bool isLinked(std::size_t pin) const;
             std::string getType() const override;
             void updateLinkedPins(Tristate newState);
             void updateLinkedPins(Tristate newState, std::size_t which_pin);
@@ -34,6 +35,7 @@ namespace nts {
         protected:
             std::map<std::size_t, std::pair<IComponent *, std::size_t>> _links;
             std::vector<Tristate> _pins;
+            std::size_t _outputPin;
             std::string _type;
     };
 }
