@@ -44,14 +44,13 @@ $(NAME):
 	$(CPP) -o $(NAME) src/main.cpp $(SRC) $(CPPFLAGS) -I./include 
 
 clean:
-	@rm -f $(NAME)
-	@rm -rf *.dSYM
-	@rm -f $(TEST_NAME)
-	@rm -f *.gcda
-	@rm -f *.gcno
+	rm -rf *.dSYM
+	rm -f *.gcda
+	rm -f *.gcno
 
 fclean: clean
 	rm -f $(NAME)
+	rm -f $(TEST_NAME)
 	rm -rf $(COV_DIR)
 
 re: fclean all
