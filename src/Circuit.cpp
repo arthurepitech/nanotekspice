@@ -81,21 +81,21 @@ namespace nts {
     }
 
     void Circuit::display(void) const {
-        std::cout << "tick: " << this->getTick() << std::endl;
+        std::cout << "tick: " << getTick() << std::endl;
 
-        auto inputs = this->getInputStates();
+        auto inputs = getInputStates();
         std::cout << "input(s):" << std::endl;
         for (const auto& [name, state] : inputs)
             std::cout << "  "  << name << ": " << (state == nts::True ? "1" : (state == nts::False ? "0" : "U")) << std::endl;
 
-        auto outputs = this->getOutputStates();
+        auto outputs = getOutputStates();
         std::cout << "output(s):" << std::endl;
         for (const auto& [name, state] : outputs)
             std::cout << "  " << name << ": " << (state == nts::True ? "1" : (state == nts::False ? "0" : "U")) << std::endl;
     }
 
     void Circuit::loop() {
-        this->simulate(1);
-        this->display();
+        simulate(1);
+        display();
     }
 }

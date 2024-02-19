@@ -22,8 +22,8 @@ namespace nts {
 
     void AComponent::simulate(std::size_t tick) {
         for (std::size_t i = 0; i < tick; i++) {
-            this->compute(1);
-            this->updateLinkedPins(this->_pins[0]);
+            compute(1);
+            updateLinkedPins(this->_pins[0]);
         }
     }
 
@@ -98,6 +98,16 @@ namespace nts {
             auto linkedComponent = dynamic_cast<AComponent*>(link.first);
             if (linkedComponent)
                 linkedComponent->setPin(link.second, newState);
+        }
+    }
+
+    void AComponent::updateLinkedPins(Tristate newState, std::size_t which_pin) {
+        for (auto& [pin, link] : _links) {
+            if (pin == which_pin - 1) {
+                auto linkedComponent = dynamic_cast<AComponent*>(link.first);
+                if (linkedComponent)
+                    linkedComponent->setPin(link.second, newState);
+            }
         }
     }
 }
