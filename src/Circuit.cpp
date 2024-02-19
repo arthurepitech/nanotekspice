@@ -93,4 +93,9 @@ namespace nts {
         for (const auto& [name, state] : outputs)
             std::cout << "  " << name << ": " << (state == nts::True ? "1" : (state == nts::False ? "0" : "U")) << std::endl;
     }
+
+    void Circuit::loop() {
+        this->simulate(1);
+        this->display();
+    }
 }
