@@ -9,7 +9,7 @@
 
 using namespace nts;
 
-Output::Output() : AComponent(1) {
+Output::Output() : AComponent(1, Undefined) {
     this->_type = "output";
 }
 
@@ -22,8 +22,4 @@ Tristate Output::compute(std::size_t pin) {
 
 void Output::setValue(Tristate value) {
     this->_pins[0] = value;
-}
-
-void Output::simulate(std::size_t tick) {
-    (void)tick;
 }

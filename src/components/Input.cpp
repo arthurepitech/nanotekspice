@@ -23,7 +23,3 @@ Tristate Input::compute(std::size_t pin) {
 void Input::setValue(Tristate value) {
     this->_pins[0] = value;
 }
-
-void Input::simulate(std::size_t tick) {
-    (void)tick;
-}
