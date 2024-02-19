@@ -15,6 +15,5 @@ namespace nts {
             Output();
             ~Output() override;
             Tristate compute(std::size_t pin) override;
-            void setValue(Tristate value);
     };
 }
