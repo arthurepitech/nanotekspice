@@ -10,23 +10,24 @@
 using namespace nts;
 
 Clock::Clock() : AComponent(1, Undefined) {
-    this->_type = "clock";
+    _type = "clock";
+    _outputPin = 1;
 }
 
 Clock::~Clock() {
 }
 
 Tristate Clock::compute(std::size_t pin) {
-    if (_pins[pin - 1] == Undefined) {
-        _pins[pin - 1] = False;
+    if (getPin(pin) == Undefined) {
+        setPin(pin, False);
         updateLinkedPins(False);
         return False;
-    } else if (_pins[pin - 1] == True) {
-        _pins[pin - 1] = False;
+    } else if (getPin(pin) == True) {
+        setPin(pin, False);
         updateLinkedPins(False);
         return False;
     } else {
-        _pins[pin - 1] = True;
+        setPin(pin, True);
         updateLinkedPins(True);
         return True;
     }

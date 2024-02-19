@@ -11,6 +11,7 @@ using namespace nts;
 
 Output::Output() : AComponent(1, Undefined) {
     this->_type = "output";
+    this->_outputPin = 1;
 }
 
 Output::~Output() {
