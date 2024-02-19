@@ -21,6 +21,3 @@ Tristate NotGate::compute(std::size_t pin) {
     return Undefined;
 }
 
-void NotGate::simulate(std::size_t tick) {
-    (void)tick;
-}

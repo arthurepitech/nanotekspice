@@ -47,6 +47,7 @@ clean:
 	rm -rf *.dSYM
 	rm -f *.gcda
 	rm -f *.gcno
+	rm -f $(OBJ)
 
 fclean: clean
 	rm -f $(NAME)
