@@ -9,7 +9,7 @@
 
 using namespace nts;
 
-AndGate::AndGate() : AComponent(3) {
+AndGate::AndGate() : AComponent(3, Undefined) {
     this->_type = "and";
 }
 
@@ -18,12 +18,7 @@ AndGate::~AndGate() {
 
 Tristate AndGate::compute(std::size_t pin) {
     if (pin != 3) {
-        std::cerr << "Invalid pin for AND gate computation." << std::endl;
-        return Tristate::Undefined;
-    }
-
-    if (_links.find(1) == _links.end() || _links.find(2) == _links.end()) {
-        std::cerr << "AND gate input pins not connected." << std::endl;
+        std::cerr << "Invalid output pin for AND gate computation." << std::endl;
         return Tristate::Undefined;
     }
 
@@ -40,6 +35,8 @@ Tristate AndGate::compute(std::size_t pin) {
 }
 
 void AndGate::simulate(std::size_t tick) {
-    for (std::size_t i = 0; i < tick; i++)
+    for (std::size_t i = 0; i < tick; i++) {
         this->_pins[2] = this->compute(3);
+        this->updateLinkedPins(this->_pins[2]);
+    }
 }
