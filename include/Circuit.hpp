@@ -29,6 +29,8 @@ namespace nts {
             std::vector<std::pair<std::string, nts::Tristate>> getOutputStates() const;
             void display() const;
             void loop();
+            bool isComponent(const std::string& name) const;
+            void setValue(const std::string& name, const std::string& value);
 
         protected:
             std::unordered_map<std::string, std::unique_ptr<IComponent>> _components;

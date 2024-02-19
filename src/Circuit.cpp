@@ -100,4 +100,17 @@ namespace nts {
         simulate(1);
         display();
     }
+
+    bool Circuit::isComponent(const std::string& name) const {
+        if (_components.find(name) != _components.end())
+            return true;
+        return false;
+    }
+
+    void Circuit::setValue(const std::string& name, const std::string& value) {
+        auto component = getComponent(name);
+        if (component == nullptr)
+            throw std::runtime_error("Component " + name + " not found.");
+        component->setPin(1, value == "1" ? nts::True : (value == "0" ? nts::False : nts::Undefined));
+    }
 }
