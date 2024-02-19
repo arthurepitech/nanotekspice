@@ -8,6 +8,8 @@
 #include "../include/Circuit.hpp"
 #include <iostream>
 #include <exception>
+#include <csignal>
+#include <thread>
 
 namespace nts {
 
@@ -96,9 +98,18 @@ namespace nts {
             std::cout << "  " << name << ": " << (state == nts::True ? "1" : (state == nts::False ? "0" : "U")) << std::endl;
     }
 
+
     void Circuit::loop() {
-        simulate(1);
-        display();
+        std::signal(SIGINT, [](int) {
+            std::cout << "Exiting loop" << std::endl;
+            std::exit(130);
+        });
+
+        while (true) {
+            simulate(1);
+            display();
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        }
     }
 
     bool Circuit::isComponent(const std::string& name) const {
