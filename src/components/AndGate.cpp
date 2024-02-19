@@ -34,10 +34,3 @@ Tristate AndGate::compute(std::size_t pin) {
         return Undefined;
     }
 }
-
-void AndGate::simulate(std::size_t tick) {
-    for (std::size_t i = 0; i < tick; i++) {
-        Tristate result = compute(_outputPin);
-        updateLinkedPins(result, _outputPin);
-    }
-}
