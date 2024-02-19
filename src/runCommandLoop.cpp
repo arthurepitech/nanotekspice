@@ -25,7 +25,7 @@ void runCommandLoop(nts::Circuit& circuit) {
         } else if (command == "loop") {
             circuit.loop();
         } else {
-            std::cout << "Unknown command" << std::endl;
+            std::cout << "> ";
         }
     }
 }
