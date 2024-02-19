@@ -79,4 +79,18 @@ namespace nts {
         }
         return outputs;
     }
+
+    void Circuit::display(void) const {
+        std::cout << "tick: " << this->getTick() << std::endl;
+
+        auto inputs = this->getInputStates();
+        std::cout << "input(s):" << std::endl;
+        for (const auto& [name, state] : inputs)
+            std::cout << "  "  << name << ": " << (state == nts::True ? "1" : (state == nts::False ? "0" : "U")) << std::endl;
+
+        auto outputs = this->getOutputStates();
+        std::cout << "output(s):" << std::endl;
+        for (const auto& [name, state] : outputs)
+            std::cout << "  " << name << ": " << (state == nts::True ? "1" : (state == nts::False ? "0" : "U")) << std::endl;
+    }
 }
