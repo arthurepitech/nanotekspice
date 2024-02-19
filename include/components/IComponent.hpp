@@ -27,5 +27,7 @@ namespace nts {
             virtual void getLink(std::size_t pin) const = 0;
             virtual void dump() const = 0;
             virtual std::string getType() const = 0;
+            virtual void setPin(std::size_t pin, nts::Tristate state) = 0;
+            virtual nts::Tristate getPin(std::size_t pin) const = 0;
     };
 }

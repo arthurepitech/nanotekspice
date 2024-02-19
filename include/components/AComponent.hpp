@@ -18,17 +18,17 @@ namespace nts {
         public:
             AComponent(std::size_t nbPins);
             AComponent(std::size_t nbPins, Tristate state);
-            ~AComponent() override;
-            void simulate(std::size_t tick) override = 0;
+            void simulate(std::size_t tick) override;
             Tristate compute(std::size_t pin) override = 0;
             void setLink(std::size_t pin, IComponent &other, std::size_t otherPin) override;
             void setLink(std::size_t pin, AComponent &other, std::size_t otherPin);
             void getLink(std::size_t pin) const override;
             void dump() const override;
             void dumpLinks() const;
-            void setPin(std::size_t pin, Tristate state);
-            Tristate getPin(std::size_t pin) const;
+            void setPin(std::size_t pin, Tristate state) override;
+            Tristate getPin(std::size_t pin) const override;
             std::string getType() const override;
+            void updateLinkedPins(Tristate newState);
 
         protected:
             std::map<std::size_t, std::pair<IComponent *, std::size_t>> _links;

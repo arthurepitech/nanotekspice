@@ -20,21 +20,27 @@ namespace nts {
         : _pins(nbPins, state) {
     }
 
-    AComponent::~AComponent() {
+    void AComponent::simulate(std::size_t tick) {
+        for (std::size_t i = 0; i < tick; i++) {
+            this->compute(1);
+            this->updateLinkedPins(this->_pins[0]);
+        }
     }
 
     void AComponent::setLink(std::size_t pin, IComponent &other, std::size_t otherPin) {
-        if (pin > 0 && pin <= _pins.size())
-            _links[pin] = std::make_pair(&other, otherPin);
-        else
+        if (pin > 0 && pin <= _pins.size()) {
+            _links[pin - 1] = std::make_pair(&other, otherPin);
+        } else {
             throw std::out_of_range("Pin out of range");
+        }
     }
 
     void AComponent::setLink(std::size_t pin, AComponent &other, std::size_t otherPin) {
-        if (pin > 0 && pin <= _pins.size())
-            _links[pin] = std::make_pair(&other, otherPin);
-        else
+        if (pin > 0 && pin <= _pins.size()) {
+            _links[pin - 1] = std::make_pair(&other, otherPin);
+        } else {
             throw std::out_of_range("Pin out of range");
+        }
     }
 
     void AComponent::getLink(std::size_t pin) const {
@@ -85,5 +91,13 @@ namespace nts {
 
     std::string AComponent::getType() const {
         return _type;
+    }
+
+    void AComponent::updateLinkedPins(Tristate newState) {
+        for (auto& [pin, link] : _links) {
+            auto linkedComponent = dynamic_cast<AComponent*>(link.first);
+            if (linkedComponent)
+                linkedComponent->setPin(link.second, newState);
+        }
     }
 }
