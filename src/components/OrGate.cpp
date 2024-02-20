@@ -9,8 +9,7 @@
 
 using namespace nts;
 
-OrGate::OrGate() : AComponent(3) {
-    this->_type = "or";
+OrGate::OrGate() : AComponent(3, "or") {
     _outputPin = 3;
 }
 
@@ -23,14 +22,14 @@ Tristate OrGate::compute(std::size_t pin) {
         return Undefined;
     }
 
-    if (getPin(1) == True || getPin(2) == True) {
-        setPin(3, True);
+    if (getPinState(1) == True || getPinState(2) == True) {
+        setPinState(3, True);
         return True;
-    } else if (getPin(1) == Undefined || getPin(2) == Undefined) {
-        setPin(3, Undefined);
+    } else if (getPinState(1) == Undefined || getPinState(2) == Undefined) {
+        setPinState(3, Undefined);
         return Undefined;
     } else {
-        setPin(3, False);
+        setPinState(3, False);
         return False;
     }
 }
