@@ -56,7 +56,7 @@ void runCommandLoop(nts::Circuit& circuit) {
         } else if (isCommand(command, circuit)) {
             changeValue(command, circuit);
         } else {
-            std::cout << "> ";
+            continue;
         }
     }
 }

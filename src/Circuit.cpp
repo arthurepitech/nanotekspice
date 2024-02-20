@@ -83,7 +83,7 @@ namespace nts {
         return outputs;
     }
 
-    void Circuit::display(void) const {
+    void Circuit::display() const {
         std::cout << "tick: " << getTick() << std::endl;
 
         auto inputs = getInputStates();
