@@ -9,8 +9,7 @@
 
 using namespace nts;
 
-XorGate::XorGate() : AComponent(3) {
-    this->_type = "xor";
+XorGate::XorGate() : AComponent(3 , "xor") {
     _outputPin = 3;
 }
 
@@ -23,14 +22,14 @@ Tristate XorGate::compute(std::size_t pin) {
         return Undefined;
     }
 
-    if (getPin(1) == Undefined || getPin(2) == Undefined) {
-        setPin(3, Undefined);
+    if (getPinState(1) == Undefined || getPinState(2) == Undefined) {
+        setPinState(3, Undefined);
         return Undefined;
-    } else if (getPin(1) == getPin(2)) {
-        setPin(3, False);
+    } else if (getPinState(1) == getPinState(2)) {
+        setPinState(3, False);
         return False;
     } else {
-        setPin(3, True);
+        setPinState(3, True);
         return True;
     }
 }
