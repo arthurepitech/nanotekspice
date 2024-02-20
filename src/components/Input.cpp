@@ -9,8 +9,7 @@
 
 using namespace nts;
 
-Input::Input() : AComponent(1, True) {
-    _type = "input";
+Input::Input() : AComponent(1, "input", True) {
     _outputPin = 1;
 }
 
@@ -18,9 +17,9 @@ Input::~Input() {
 }
 
 Tristate Input::compute(std::size_t pin) {
-    return this->_pins[pin - 1];
+    return this->getPinState(pin);
 }
 
 void Input::setValue(Tristate value) {
-    this->_pins[0] = value;
+    this->setPinState(1, value);
 }
