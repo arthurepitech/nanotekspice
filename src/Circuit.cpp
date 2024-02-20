@@ -36,7 +36,6 @@ namespace nts {
         if (component2 == nullptr)
             throw std::runtime_error("Component " + name2 + " not found.");
         component1->setLink(pin1, *component2, pin2);
-        component2->setLink(pin2, *component1, pin1);
     }
 
     void Circuit::simulate(std::size_t tick) {
@@ -61,23 +60,23 @@ namespace nts {
         return _tick;
     }
 
-    std::vector<std::pair<std::string, nts::Tristate>> Circuit::getInputStates() const {
-        std::vector<std::pair<std::string, nts::Tristate>> inputs;
+    std::vector<std::pair<std::string, Tristate>> Circuit::getInputStates() const {
+        std::vector<std::pair<std::string, Tristate>> inputs;
         for (const auto& [name, component] : _components) {
             if (dynamic_cast<AComponent*>(component.get())->getType() == "input"
                 || dynamic_cast<AComponent*>(component.get())->getType() == "clock") {
-                auto state = dynamic_cast<AComponent*>(component.get())->getPin(1);
+                auto state = dynamic_cast<AComponent*>(component.get())->getPinState(1);
                 inputs.emplace_back(name, state);
             }
         }
         return inputs;
     }
 
-    std::vector<std::pair<std::string, nts::Tristate>> Circuit::getOutputStates() const {
-        std::vector<std::pair<std::string, nts::Tristate>> outputs;
+    std::vector<std::pair<std::string, Tristate>> Circuit::getOutputStates() const {
+        std::vector<std::pair<std::string, Tristate>> outputs;
         for (const auto& [name, component] : _components) {
             if (dynamic_cast<AComponent*>(component.get())->getType() == "output") {
-                auto state = dynamic_cast<AComponent*>(component.get())->getPin(1);
+                auto state = dynamic_cast<AComponent*>(component.get())->getPinState(1);
                 outputs.emplace_back(name, state);
             }
         }
@@ -122,6 +121,6 @@ namespace nts {
         auto component = getComponent(name);
         if (component == nullptr)
             throw std::runtime_error("Component " + name + " not found.");
-        component->setPin(1, value == "1" ? nts::True : (value == "0" ? nts::False : nts::Undefined));
+        component->setPinState(1, value == "1" ? True : (value == "0" ? False : Undefined));
     }
 }
