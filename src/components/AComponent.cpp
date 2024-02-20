@@ -7,115 +7,63 @@
 
 #include "../../include/components/AComponent.hpp"
 
-#include <iostream>
-#include <typeinfo>
-
 namespace nts {
 
-    AComponent::AComponent(std::size_t nbPins)
-        : _pins(nbPins, Tristate::Undefined) {
-        _outputPin = 0;
-    }
-
-    AComponent::AComponent(std::size_t nbPins, Tristate state)
-        : _pins(nbPins, state) {
+    AComponent::AComponent(std::size_t nbPins, const std::string& type, Tristate state) : _type(type) {
+        for (std::size_t i = 0; i < nbPins; ++i) {
+            _pins.push_back(std::make_shared<Pin>(state));
+        }
     }
 
     void AComponent::simulate(std::size_t tick) {
         for (std::size_t i = 0; i < tick; i++) {
-            Tristate result = compute(_outputPin);
-            updateLinkedPins(result, _outputPin);
+            compute(_outputPin);
         }
     }
 
     void AComponent::setLink(std::size_t pin, IComponent &other, std::size_t otherPin) {
+        auto& otherPinRef = dynamic_cast<AComponent&>(other)._pins.at(otherPin - 1);
+        if (pin > 0 && pin <= _pins.size() && otherPinRef) {
+            _pins[pin - 1]->connect(otherPinRef);
+        }
+    }
+
+    Tristate AComponent::getPinState(std::size_t pin) const {
         if (pin > 0 && pin <= _pins.size()) {
-            _links[pin - 1] = std::make_pair(&other, otherPin);
+            return _pins[pin - 1]->getState();
         } else {
-            throw std::out_of_range("Pin out of range");
+            throw std::out_of_range("Pin number out of range");
         }
     }
 
-    void AComponent::setLink(std::size_t pin, AComponent &other, std::size_t otherPin) {
+    void AComponent::setPinState(std::size_t pin, Tristate state) {
         if (pin > 0 && pin <= _pins.size()) {
-            _links[pin - 1] = std::make_pair(&other, otherPin);
-            other.setLink(otherPin, *this, pin);
+            _pins[pin - 1]->updateState(state);
         } else {
-            throw std::out_of_range("Pin out of range");
+            throw std::out_of_range("Pin number out of range");
         }
-    }
-
-    void AComponent::getLink(std::size_t pin) const {
-        if (_links.find(pin) != _links.end()) {
-            std::cout << "Pin " << pin << " is linked to ";
-            _links.at(pin).first->dump();
-        }
-    }
-
-    void AComponent::dump() const {
-        for (std::size_t i = 0; i < _pins.size(); ++i) {
-            std::cout << " Pin " << i + 1 << ": ";
-            switch (_pins[i]) {
-                case Tristate::True:
-                    std::cout << "True";
-                    break;
-                case Tristate::False:
-                    std::cout << "False";
-                    break;
-                default:
-                    std::cout << "Undefined";
-                    break;
-            }
-            std::cout << std::endl;
-        }
-    }
-
-    void AComponent::dumpLinks() const {
-        for (const auto& [pin, link] : _links) {
-            std::cout << "Pin " << pin << " is linked to ";
-            link.first->dump();
-        }
-    }
-
-    void AComponent::setPin(std::size_t pin, Tristate state) {
-        if (pin > 0 && pin <= _pins.size()) {
-            _pins[pin - 1] = state;
-            if (isLinked(pin))
-                updateLinkedPins(state, pin);
-        } else {
-            throw std::out_of_range("Pin out of range");
-        }
-    }
-
-    Tristate AComponent::getPin(std::size_t pin) const {
-        if (pin > 0 && pin <= _pins.size())
-            return _pins[pin - 1];
-        else
-            throw std::out_of_range("Pin out of range");
-    }
-
-    bool AComponent::isLinked(std::size_t pin) const {
-        return _links.find(pin) != _links.end();
     }
 
     std::string AComponent::getType() const {
         return _type;
     }
 
-    void AComponent::updateLinkedPins(Tristate newState) {
-        for (auto& [pin, link] : _links) {
-            auto linkedComponent = dynamic_cast<IComponent*>(link.first);
-            if (linkedComponent->getPin(link.second) != newState)
-                linkedComponent->setPin(link.second, newState);
+    void AComponent::dump() const {
+        std::cout << "Component of type " << _type << " has pins with states:" << std::endl;
+        for (const auto& pin : _pins) {
+            std::cout << "\t" << (pin->getState() == True ? "True" : pin->getState() == False ? "False" : "Undefined") << std::endl;
         }
+        std::cout << std::endl;
     }
 
-    void AComponent::updateLinkedPins(Tristate newState, std::size_t which_pin) {
-        for (auto& [pin, link] : _links) {
-            if (pin == which_pin - 1) {
-                auto linkedComponent = dynamic_cast<IComponent*>(link.first);
-                if (linkedComponent->getPin(link.second) != newState)
-                    linkedComponent->setPin(link.second, newState);
+    void AComponent::dumpLinks() const {
+        std::cout << "Component " << _type << " links:" << std::endl;
+        for (std::size_t i = 0; i < _pins.size(); ++i) {
+            auto pin = _pins[i];
+            std::vector<std::weak_ptr<Pin>> connections = pin->getConnections(); // Hypothétique
+            for (auto& weak_ptr : connections) {
+                if (auto shared_ptr = weak_ptr.lock())
+                    std::cout << " Pin " << i+1 << " is connected to a pin on another component" << std::endl;
             }
         }
     }

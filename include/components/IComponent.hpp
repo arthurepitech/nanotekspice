@@ -21,13 +21,17 @@ namespace nts {
     class IComponent {
         public :
             virtual ~IComponent() = default;
+
             virtual void simulate(std::size_t tick) = 0;
-            virtual nts::Tristate compute(std::size_t pin) = 0;
-            virtual void setLink(std::size_t pin, nts::IComponent &other , std::size_t otherPin) = 0;
-            virtual void getLink(std::size_t pin) const = 0;
-            virtual void dump() const = 0;
+            virtual Tristate compute(std::size_t pin) = 0;
+
+            virtual void setLink(std::size_t pin, IComponent &other , std::size_t otherPin) = 0;
+            virtual Tristate getPinState(std::size_t pin) const = 0;
+            virtual void setPinState(std::size_t pin, Tristate state) = 0;
+
             virtual std::string getType() const = 0;
-            virtual void setPin(std::size_t pin, nts::Tristate state) = 0;
-            virtual nts::Tristate getPin(std::size_t pin) const = 0;
+
+            virtual void dump() const = 0;
+            virtual void dumpLinks() const = 0;
     };
 }
