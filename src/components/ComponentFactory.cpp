@@ -17,12 +17,12 @@
 #include "../../include/components/True.hpp"
 #include "../../include/components/False.hpp"
 #include "../../include/components/Logger.hpp"
-// #include "../../include/components/NorGate4001.hpp"
-// #include "../../include/components/NandGate4011.hpp"
-// #include "../../include/components/XorGate4030.hpp"
-// #include "../../include/components/Inverter4069.hpp"
-// #include "../../include/components/OrGate4071.hpp"
-// #include "../../include/components/AndGate4081.hpp"
+#include "../../include/gates/NorGate4001.hpp"
+#include "../../include/gates/NandGate4011.hpp"
+#include "../../include/gates/XorGate4030.hpp"
+#include "../../include/gates/Inverter4069.hpp"
+#include "../../include/gates/OrGate4071.hpp"
+#include "../../include/gates/AndGate4081.hpp"
 
 namespace nts {
     std::unordered_map<std::string, std::function<std::unique_ptr<IComponent>()>> ComponentFactory::componentCreators = {
@@ -36,12 +36,12 @@ namespace nts {
         {"true", []() { return std::make_unique<Tru>(); }},
         {"false", []() { return std::make_unique<Fals>(); }},
         {"logger", []() { return std::make_unique<Logger>(); }},
-        // {"4001", []() { return std::make_unique<NorGate4001>(); }},
-        // {"4011", []() { return std::make_unique<NandGate4011>(); }},
-        // {"4030", []() { return std::make_unique<XorGate4030>(); }},
-        // {"4069", []() { return std::make_unique<Inverter4069>(); }},
-        // {"4071", []() { return std::make_unique<OrGate4071>(); }},
-        // {"4081", []() { return std::make_unique<AndGate4081>(); }},
+        {"4001", []() { return std::make_unique<NorGate4001>(); }},
+        {"4011", []() { return std::make_unique<NandGate4011>(); }},
+        {"4030", []() { return std::make_unique<XorGate4030>(); }},
+        {"4069", []() { return std::make_unique<Inverter4069>(); }},
+        {"4071", []() { return std::make_unique<OrGate4071>(); }},
+        {"4081", []() { return std::make_unique<AndGate4081>(); }},
     };
 
     std::unique_ptr<IComponent> ComponentFactory::createComponent(const std::string& type) {

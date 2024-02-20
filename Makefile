@@ -27,6 +27,12 @@ SRC			=	src/initializeCircuit.cpp		\
 				src/components/True.cpp			\
 				src/components/False.cpp		\
 				src/components/Logger.cpp		\
+				src/gates/AndGate4081.cpp		\
+				src/gates/Inverter4069.cpp		\
+				src/gates/NandGate4011.cpp		\
+				src/gates/NorGate4001.cpp		\
+				src/gates/OrGate4071.cpp		\
+				src/gates/XorGate4030.cpp		\
 
 TEST_SRC	=	tests/test_AComponent.cpp		\
 				tests/test_AndGate.cpp			\
