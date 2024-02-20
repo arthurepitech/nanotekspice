@@ -44,6 +44,22 @@ namespace nts {
         }
     }
 
+    std::string AComponent::getPinName(std::size_t pin) const {
+        if (pin > 0 && pin <= _pins.size()) {
+            return _pins[pin - 1]->getName();
+        } else {
+            throw std::out_of_range("Pin number out of range");
+        }
+    }
+
+    void AComponent::setPinName(std::size_t pin, const std::string& name) {
+        if (pin > 0 && pin <= _pins.size()) {
+            _pins[pin - 1]->setName(name);
+        } else {
+            throw std::out_of_range("Pin number out of range");
+        }
+    }
+
     std::string AComponent::getType() const {
         return _type;
     }

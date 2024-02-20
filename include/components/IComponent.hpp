@@ -29,6 +29,9 @@ namespace nts {
             virtual Tristate getPinState(std::size_t pin) const = 0;
             virtual void setPinState(std::size_t pin, Tristate state) = 0;
 
+            virtual std::string getPinName(std::size_t pin) const = 0;
+            virtual void setPinName(std::size_t pin, const std::string& name) = 0;
+
             virtual std::string getType() const = 0;
 
             virtual void dump() const = 0;

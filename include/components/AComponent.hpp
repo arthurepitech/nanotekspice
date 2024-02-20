@@ -27,6 +27,8 @@ namespace nts {
         Tristate getPinState(std::size_t pin) const override;
         void setPinState(std::size_t pin, Tristate state) override;
 
+        std::string getPinName(std::size_t pin) const override;
+        void setPinName(std::size_t pin, const std::string& name) override;
         std::string getType() const override;
 
         void dump() const override;

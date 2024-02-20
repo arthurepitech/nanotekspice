@@ -55,4 +55,8 @@ namespace nts {
     std::string Pin::getName() const {
         return _name;
     }
+
+    void Pin::setName(const std::string& name) {
+        _name = name;
+    }
 }
