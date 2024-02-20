@@ -9,9 +9,8 @@
 
 using namespace nts;
 
-AndGate::AndGate() : AComponent(3, Undefined) {
-    this->_type = "and";
-    this->_outputPin = 3;
+AndGate::AndGate() : AComponent(3, "and") {
+    _outputPin = 3;
 }
 
 AndGate::~AndGate() {
@@ -23,14 +22,15 @@ Tristate AndGate::compute(std::size_t pin) {
         return Undefined;
     }
 
-    if (getPin(1) == False || getPin(2) == False) {
-        setPin(_outputPin, False);
+    if (getPinState(1) == False || getPinState(2) == False) {
+        setPinState(_outputPin, False);
         return False;
-    } else if (getPin(1) == True && getPin(2) == True) {
-        setPin(_outputPin, True);
+    } else if (getPinState(1) == True && getPinState(2) == True) {
+        setPinState(_outputPin, True);
         return True;
     } else {
-        setPin(_outputPin, Undefined);
+        setPinState(_outputPin, Undefined);
         return Undefined;
     }
 }
+
