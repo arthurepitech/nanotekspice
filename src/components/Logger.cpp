@@ -10,6 +10,7 @@
 using namespace nts;
 
 Logger::Logger() : AComponent(10, "logger"), _logFile("./log.bin", std::ios::app) {
+    _outputPin = 9;
 }
 
 Logger::~Logger() {

@@ -42,7 +42,7 @@ void Parser::parseFile(const std::string& filepath) {
 
 void Parser::parseChipsets(std::ifstream& file) {
     std::string line;
-    while (getline(file, line) && line.find(".links:") == std::string::npos) {
+    while (getline(file, line)) {
         if (line.empty() || line[0] == '#') {
             continue;
         } else if (line.find(".links:") != std::string::npos) {
