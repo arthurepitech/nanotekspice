@@ -6,7 +6,7 @@
 */
 
 #include <iostream>
-#include "Circuit.hpp"
+#include "../include/Circuit.hpp"
 
 void changeValue(const std::string& command, nts::Circuit& circuit) {
     std::string name, value;

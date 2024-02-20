@@ -8,3 +8,4 @@ CMakeFiles/*
 nanotekspice
 compile_commands.json
 *.gcno
+log.bin

@@ -7,9 +7,8 @@
 
 #include <iostream>
 #include <cstdlib>
-#include "Parser.hpp"
-#include "ErrorManager.hpp"
-#include "Circuit.hpp"
+#include "../include/Parser.hpp"
+#include "../include/ErrorManager.hpp"
 
 nts::Circuit initializeCircuit(int argc, char** argv) {
     if (argc != 2) {

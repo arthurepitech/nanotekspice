@@ -26,6 +26,7 @@ SRC			=	src/initializeCircuit.cpp		\
 				src/components/Pins.cpp			\
 				src/components/True.cpp			\
 				src/components/False.cpp		\
+				src/components/Logger.cpp		\
 
 TEST_SRC	=	tests/test_AComponent.cpp		\
 				tests/test_AndGate.cpp			\
@@ -39,10 +40,12 @@ CPPFLAGS	=	-std=c++20 -Wall -Wextra
 
 COV_DIR		=	tests/gcovr
 
+OBJ			=	$(SRC:.cpp=.o)
+
 all: $(NAME)
 
-$(NAME):
-	$(CPP) -o $(NAME) src/main.cpp $(SRC) $(CPPFLAGS) -I./include 
+$(NAME): $(OBJ)
+	$(CPP) -o $(NAME) src/main.cpp $(OBJ) $(CPPFLAGS) -I./include 
 
 clean:
 	rm -rf *.dSYM
