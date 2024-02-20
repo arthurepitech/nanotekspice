@@ -16,7 +16,10 @@ void changeValue(const std::string& command, nts::Circuit& circuit) {
         name = command.substr(0, pos);
         value = command.substr(pos + 1);
     }
-    if (circuit.getComponent(name)->getType() == "clock") {
+    if (circuit.getComponent(name)->getType() == "clock"
+        || circuit.getComponent(name)->getType() == "output"
+        || circuit.getComponent(name)->getType() == "true"
+        || circuit.getComponent(name)->getType() == "false"){
     } else if (value == "0" || value == "1" || value == "U") {
         circuit.setValue(name, value);
     } else {
