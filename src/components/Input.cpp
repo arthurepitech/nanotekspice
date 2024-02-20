@@ -9,7 +9,7 @@
 
 using namespace nts;
 
-Input::Input() : AComponent(1, "input", True) {
+Input::Input() : AComponent(1, "input") {
     _outputPin = 1;
 }
 

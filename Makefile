@@ -24,6 +24,8 @@ SRC			=	src/initializeCircuit.cpp		\
 				src/components/Output.cpp		\
 				src/components/Clock.cpp		\
 				src/components/Pins.cpp			\
+				src/components/True.cpp			\
+				src/components/False.cpp		\
 
 TEST_SRC	=	tests/test_AComponent.cpp		\
 				tests/test_AndGate.cpp			\

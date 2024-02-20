@@ -14,6 +14,8 @@
 #include "../../include/components/Input.hpp"
 #include "../../include/components/Output.hpp"
 #include "../../include/components/Clock.hpp"
+#include "../../include/components/True.hpp"
+#include "../../include/components/False.hpp"
 // #include "../../include/components/NorGate4001.hpp"
 // #include "../../include/components/NandGate4011.hpp"
 // #include "../../include/components/XorGate4030.hpp"
@@ -30,6 +32,8 @@ namespace nts {
         {"input", []() { return std::make_unique<Input>(); }},
         {"output", []() { return std::make_unique<Output>(); }},
         {"clock", []() { return std::make_unique<Clock>(); }},
+        {"true", []() { return std::make_unique<Tru>(); }},
+        {"false", []() { return std::make_unique<Fals>(); }},
         // {"4001", []() { return std::make_unique<NorGate4001>(); }},
         // {"4011", []() { return std::make_unique<NandGate4011>(); }},
         // {"4030", []() { return std::make_unique<XorGate4030>(); }},
