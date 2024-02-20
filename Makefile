@@ -23,6 +23,7 @@ SRC			=	src/initializeCircuit.cpp		\
 				src/components/Input.cpp		\
 				src/components/Output.cpp		\
 				src/components/Clock.cpp		\
+				src/components/Pins.cpp			\
 
 TEST_SRC	=	tests/test_AComponent.cpp		\
 				tests/test_AndGate.cpp			\
