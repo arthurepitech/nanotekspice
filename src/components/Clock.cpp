@@ -9,8 +9,7 @@
 
 using namespace nts;
 
-Clock::Clock() : AComponent(1, Undefined) {
-    _type = "clock";
+Clock::Clock() : AComponent(1, "clock") {
     _outputPin = 1;
 }
 
@@ -18,17 +17,14 @@ Clock::~Clock() {
 }
 
 Tristate Clock::compute(std::size_t pin) {
-    if (getPin(pin) == Undefined) {
-        setPin(pin, False);
-        updateLinkedPins(False);
+    if (getPinState(pin) == Undefined) {
+        setPinState(pin, False);
         return False;
-    } else if (getPin(pin) == True) {
-        setPin(pin, False);
-        updateLinkedPins(False);
+    } else if (getPinState(pin) == True) {
+        setPinState(pin, False);
         return False;
     } else {
-        setPin(pin, True);
-        updateLinkedPins(True);
+        setPinState(pin, True);
         return True;
     }
 }
