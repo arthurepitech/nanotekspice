@@ -9,14 +9,13 @@
 
 using namespace nts;
 
-Output::Output() : AComponent(1, Undefined) {
-    this->_type = "output";
-    this->_outputPin = 1;
+Output::Output() : AComponent(1, "output") {
+    _outputPin = 1;
 }
 
 Output::~Output() {
 }
 
 Tristate Output::compute(std::size_t pin) {
-    return this->_pins[pin - 1];
+    return this->getPinState(pin);
 }
