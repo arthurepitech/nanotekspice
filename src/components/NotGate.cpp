@@ -11,6 +11,8 @@ using namespace nts;
 
 NotGate::NotGate() : AComponent(2, "not") {
     _outputPin = 2;
+    setPinName(1, "input");
+    setPinName(2, "output");
 }
 
 NotGate::~NotGate() {

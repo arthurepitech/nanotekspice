@@ -11,6 +11,9 @@ using namespace nts;
 
 XorGate::XorGate() : AComponent(3 , "xor") {
     _outputPin = 3;
+    setPinName(1, "input");
+    setPinName(2, "input");
+    setPinName(3, "output");
 }
 
 XorGate::~XorGate() {
