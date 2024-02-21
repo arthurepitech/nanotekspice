@@ -14,7 +14,6 @@ SRC			=	src/initializeCircuit.cpp		\
 				src/Circuit.cpp					\
 				src/ErrorManager.cpp			\
 				src/Parser.cpp					\
-				src/start_with_command_file.cpp	\
 				src/components/ComponentFactory.cpp	\
 				src/components/AComponent.cpp	\
 				src/components/AndGate.cpp		\
