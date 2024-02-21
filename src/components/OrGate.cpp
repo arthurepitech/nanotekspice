@@ -11,6 +11,9 @@ using namespace nts;
 
 OrGate::OrGate() : AComponent(3, "or") {
     _outputPin = 3;
+    setPinName(1, "input");
+    setPinName(2, "input");
+    setPinName(3, "output");
 }
 
 OrGate::~OrGate() {
