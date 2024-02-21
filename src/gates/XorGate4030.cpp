@@ -54,7 +54,7 @@ XorGate4030::~XorGate4030() {
 }
 
 Tristate XorGate4030::compute(std::size_t pin) {
-    if (pin != 3 && pin != 4 && pin != 10 && pin != 11) {
+    if (this->getPinName(pin) != "output") {
         std::cerr << "Invalid output pin Xor gate 4030." << std::endl;
         return Undefined;
     }
