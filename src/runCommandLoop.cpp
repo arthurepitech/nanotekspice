@@ -44,7 +44,12 @@ void runCommandLoop(nts::Circuit& circuit) {
     std::string command;
     while (true) {
         std::cout << "> ";
-        std::getline(std::cin, command);
+        if (circuit._start_with_command_file == true && circuit._it_command < circuit._number_of_command) {
+            command = circuit._command_file[circuit._it_command];
+            circuit._it_command++;
+        } else {
+            std::getline(std::cin, command);
+        }
 
         if (command == "exit" || std::cin.eof()) {
             break;

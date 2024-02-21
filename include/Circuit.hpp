@@ -32,6 +32,11 @@ namespace nts {
             bool isComponent(const std::string& name) const;
             void setValue(const std::string& name, const std::string& value);
 
+            void get_command_files(const char* commandfile_path);
+            bool _start_with_command_file = false;
+            std::vector<std::string> _command_file = {};
+            std::size_t _number_of_command = 0;
+            std::size_t _it_command = 0;
         protected:
             std::map<std::string, std::unique_ptr<IComponent>> _components;
             std::size_t _tick = 0;
