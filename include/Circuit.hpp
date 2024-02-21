@@ -33,7 +33,7 @@ namespace nts {
             void setValue(const std::string& name, const std::string& value);
 
         protected:
-            std::unordered_map<std::string, std::unique_ptr<IComponent>> _components;
+            std::map<std::string, std::unique_ptr<IComponent>> _components;
             std::size_t _tick = 0;
     };
 }
