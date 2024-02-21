@@ -33,4 +33,3 @@ Tristate NotGate::compute(std::size_t pin) {
         return Undefined;
     }
 }
-

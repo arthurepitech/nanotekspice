@@ -54,7 +54,6 @@ AndGate4081::~AndGate4081() {
 }
 
 Tristate AndGate4081::compute(std::size_t pin) {
-    std::cout << this->getPinName(pin) << std::endl;
     if (this->getPinName(pin) != "output") {
         std::cerr << "Invalid output pin And gate 4081." << std::endl;
         return Undefined;
