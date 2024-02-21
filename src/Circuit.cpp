@@ -64,9 +64,7 @@ namespace nts {
         std::vector<std::pair<std::string, Tristate>> inputs;
         for (const auto& [name, component] : _components) {
             if (dynamic_cast<AComponent*>(component.get())->getType() == "input"
-                || dynamic_cast<AComponent*>(component.get())->getType() == "clock"
-                || dynamic_cast<AComponent*>(component.get())->getType() == "true"
-                || dynamic_cast<AComponent*>(component.get())->getType() == "false") {
+                || dynamic_cast<AComponent*>(component.get())->getType() == "clock") {
                 auto state = dynamic_cast<AComponent*>(component.get())->getPinState(1);
                 inputs.emplace_back(name, state);
             }
