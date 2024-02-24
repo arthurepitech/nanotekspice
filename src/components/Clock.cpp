@@ -11,6 +11,7 @@ using namespace nts;
 
 Clock::Clock() : AComponent(1, "clock") {
     _outputPin = 1;
+    setPinState(1, Undefined);
 }
 
 Clock::~Clock() {

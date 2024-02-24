@@ -25,6 +25,8 @@ namespace nts {
         auto& otherPinRef = dynamic_cast<AComponent&>(other)._pins.at(otherPin - 1);
         if (pin > 0 && pin <= _pins.size() && otherPinRef) {
             _pins[pin - 1]->connect(otherPinRef);
+        } else {
+            throw std::out_of_range("Pin number out of range");
         }
     }
 

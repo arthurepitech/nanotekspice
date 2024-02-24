@@ -16,7 +16,7 @@ using namespace nts;
 
 class TestComponent : public AComponent {
 public:
-    TestComponent() : AComponent(2) {}
+    TestComponent() : AComponent(2, "Test") {}
     void simulate(std::size_t) override {
     }
 

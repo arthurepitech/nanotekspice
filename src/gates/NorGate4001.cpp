@@ -58,10 +58,22 @@ Tristate NorGate4001::compute(std::size_t pin) {
         std::cerr << "Invalid output pin Nor gate 4001." << std::endl;
         return Undefined;
     }
-    _or1.compute(3);
-    _or2.compute(3);
-    _or3.compute(3);
-    _or4.compute(3);
+    if ((_or1.compute(3) == True))
+        _or1.setPinState(3, False);
+    else
+        _or1.setPinState(3, True);
+    if ((_or2.compute(3) == True))
+        _or2.setPinState(3, False);
+    else
+        _or2.setPinState(3, True);
+    if ((_or3.compute(3) == True))
+        _or3.setPinState(3, False);
+    else
+        _or3.setPinState(3, True);
+    if ((_or4.compute(3) == True))
+        _or4.setPinState(3, False);
+    else
+        _or4.setPinState(3, True);
     return getPinState(pin);
 }
 

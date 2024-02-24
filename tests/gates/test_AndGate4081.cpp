@@ -21,7 +21,6 @@ Test(AndGate4081Test, Compute) {
 
     andGate.setPinState(1, nts::True);
     andGate.setPinState(2, nts::True);
-    andGate.setPinState(3, nts::True);
     cr_assert_eq(andGate.compute(3), nts::True);
 
     andGate.setPinState(2, nts::False);
@@ -38,6 +37,5 @@ Test(AndGate4081Test, Simulate) {
 
     andGate.setPinState(1, nts::True);
     andGate.setPinState(2, nts::True);
-    andGate.setPinState(3, nts::True);
     andGate.simulate(100);
 }

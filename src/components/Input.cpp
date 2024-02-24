@@ -11,6 +11,7 @@ using namespace nts;
 
 Input::Input() : AComponent(1, "input") {
     _outputPin = 1;
+    setPinState(1, Undefined);
 }
 
 Input::~Input() {

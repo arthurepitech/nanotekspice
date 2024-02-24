@@ -58,10 +58,22 @@ Tristate NandGate4011::compute(std::size_t pin) {
         std::cerr << "Invalid output pin And gate 4081." << std::endl;
         return Undefined;
     }
-    _and1.compute(3);
-    _and2.compute(3);
-    _and3.compute(3);
-    _and4.compute(3);
+    if ((_and1.compute(3) == True))
+        _and1.setPinState(3, False);
+    else
+        _and1.setPinState(3, True);
+    if ((_and2.compute(3) == True))
+        _and2.setPinState(3, False);
+    else
+        _and2.setPinState(3, True);
+    if ((_and3.compute(3) == True))
+        _and3.setPinState(3, False);
+    else
+        _and3.setPinState(3, True);
+    if ((_and4.compute(3) == True))
+        _and4.setPinState(3, False);
+    else
+        _and4.setPinState(3, True);
     return getPinState(pin);
 }
 
