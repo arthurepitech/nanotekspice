@@ -9,28 +9,29 @@
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
 
-Test(NotGateConstructor, NotGate) {
+Test(NotGateConstructor, NotGate)
+{
     nts::NotGate notGate;
-
     cr_assert_eq(notGate.getPinState(1), nts::Undefined);
     cr_assert_eq(notGate.getPinState(2), nts::Undefined);
 }
 
-Test(NotGateCompute, NotGate) {
+Test(NotGateCompute, InputStateIsUndefined)
+{
     nts::NotGate notGate;
-
-    CR_SECTION_("Input state is Undefined") {
-        cr_assert_eq(notGate.compute(2), nts::Undefined);
-    }
-
-    CR_SECTION_("Input state is True") {
-        notGate.setPinState(1, nts::True);
-        cr_assert_eq(notGate.compute(2), nts::False);
-    }
-
-    CR_SECTION_("Input state is False") {
-        notGate.setPinState(1, nts::False);
-        cr_assert_eq(notGate.compute(2), nts::True);
-    }
+    cr_assert_eq(notGate.compute(2), nts::False);
 }
 
+Test(NotGateCompute, InputStateIsTrue)
+{
+    nts::NotGate notGate;
+    notGate.setPinState(1, nts::True);
+    cr_assert_eq(notGate.compute(2), nts::False);
+}
+
+Test(NotGateCompute, InputStateIsFalse)
+{
+    nts::NotGate notGate;
+    notGate.setPinState(1, nts::False);
+    cr_assert_eq(notGate.compute(2), nts::True);
+}

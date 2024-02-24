@@ -9,33 +9,35 @@
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
 
-Test(InputConstructor, Input) {
+Test(InputConstructor, Input)
+{
     nts::Input input;
-
     cr_assert_eq(input.getPinState(1), nts::Undefined);
 }
 
-Test(InputCompute, Input) {
+Test(InputCompute, StateIsUndefined)
+{
     nts::Input input;
-
-    CR_SECTION_("State is Undefined") {
-        cr_assert_eq(input.compute(1), nts::Undefined);
-    }
-
-    CR_SECTION_("State is True") {
-        input.setPinState(1, nts::True);
-        cr_assert_eq(input.compute(1), nts::True);
-    }
-
-    CR_SECTION_("State is False") {
-        input.setPinState(1, nts::False);
-        cr_assert_eq(input.compute(1), nts::False);
-    }
+    cr_assert_eq(input.compute(1), nts::Undefined);
 }
 
-Test(InputSetValue, Input) {
+Test(InputCompute, StateIsTrue)
+{
     nts::Input input;
+    input.setPinState(1, nts::True);
+    cr_assert_eq(input.compute(1), nts::True);
+}
 
+Test(InputCompute, StateIsFalse)
+{
+    nts::Input input;
+    input.setPinState(1, nts::False);
+    cr_assert_eq(input.compute(1), nts::False);
+}
+
+Test(InputSetValue, Input)
+{
+    nts::Input input;
     input.setValue(nts::True);
     cr_assert_eq(input.getPinState(1), nts::True);
 

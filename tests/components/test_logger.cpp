@@ -10,7 +10,8 @@
 #include <criterion/redirect.h>
 #include <sstream>
 
-Test(LoggerConstructor, Logger) {
+Test(LoggerConstructor, Logger)
+{
     nts::Logger logger;
 
     cr_assert_eq(logger.getPinState(1), nts::Undefined);
@@ -25,34 +26,31 @@ Test(LoggerConstructor, Logger) {
     cr_assert_eq(logger.getPinState(10), nts::Undefined);
 }
 
-Test(LoggerCompute, Logger) {
+Test(LoggerCompute, InvalidPin) {
     nts::Logger logger;
-    std::ofstream tempLogFile("test_log.bin");
+    cr_assert_eq(logger.compute(5), nts::Undefined);
+}
 
-    CR_SECTION_("Invalid pin") {
-        cr_assert_eq(logger.compute(5), nts::Undefined);
-    }
+Test(LoggerCompute, ClockStateFalse) {
+    nts::Logger logger;
+    logger.setPinState(10, nts::False);
+    cr_assert_eq(logger.compute(9), nts::Undefined);
+}
 
-    CR_SECTION_("Clock state False") {
-        logger.setPinState(10, nts::False);
-        cr_assert_eq(logger.compute(9), nts::Undefined);
-    }
+Test(LoggerCompute, ClockStateTrue)
+{
+    nts::Logger logger;
+    std::ofstream tempLogFile("test_log.bin", std::ios::binary);
+    logger.setPinState(10, nts::True);
 
-    CR_SECTION_("Clock state True") {
-        logger.setPinState(10, nts::True);
+    for (int i = 1; i <= 8; ++i)
+        logger.setPinState(i, nts::True);
 
-        for (int i = 1; i <= 8; ++i) {
-            logger.setPinState(i, nts::True);
-        }
-
-        cr_assert_eq(logger.compute(9), nts::Undefined);
-
-        tempLogFile.close();
-        std::ifstream checkLogFile("test_log.bin", std::ios::binary);
-        std::stringstream buffer;
-        buffer << checkLogFile.rdbuf();
-        checkLogFile.close();
-
-        cr_assert_eq(buffer.str(), std::string(1, char(255)));
-    }
+    cr_assert_eq(logger.compute(9), nts::Undefined);
+    tempLogFile.close();
+    std::ifstream checkLogFile("test_log.bin", std::ios::binary);
+    std::stringstream buffer;
+    buffer << checkLogFile.rdbuf();
+    checkLogFile.close();
+    cr_assert_eq(buffer.str(), std::string(1, char(255)));
 }

@@ -7,8 +7,8 @@
 
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
-#include "../include/components/AComponent.hpp"
-#include "../include/components/IComponent.hpp"
+#include "../../include/components/AComponent.hpp"
+#include "../../include/components/IComponent.hpp"
 #include <sstream>
 #include <exception>
 

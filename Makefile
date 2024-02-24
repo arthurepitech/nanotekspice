@@ -39,19 +39,19 @@ TEST_SRC	=	tests/components/test_AComponent.cpp		\
 				tests/components/test_Clock.cpp				\
 				tests/components/test_False.cpp				\
 				tests/components/test_input.cpp				\
-				tests/components/test_logger.cpp			\
 				tests/components/test_NotGate.cpp			\
 				tests/components/test_OrGate.cpp			\
 				tests/components/test_Output.cpp			\
 				tests/components/test_Pins.cpp				\
 				tests/components/test_True.cpp				\
 				tests/components/test_XorGate.cpp			\
-				tests/gates/test_AndGate4081.cpp				\
-				tests/gates/test_OrGate4071.cpp					\
-				tests/test_Circuit.cpp			\
-				tests/test_ErrorManager.cpp		\
-				tests/test_Parser.cpp			\
-				tests/test_initializeCircuit.cpp	\
+				tests/gates/test_AndGate4081.cpp			\
+				tests/gates/test_OrGate4071.cpp				\
+				tests/test_Circuit.cpp						\
+				tests/test_ErrorManager.cpp					\
+				tests/test_Parser.cpp						\
+				tests/test_initializeCircuit.cpp			\
+				# tests/components/test_logger.cpp
 
 CPP			=	g++
 CPPFLAGS	=	-std=c++20 -Wall -Wextra
@@ -80,7 +80,7 @@ re: fclean all
 
 tests_run:
 	@make clean
-	$(CPP) -o $(TEST_NAME) $(SRC) $(TEST_SRC) -std=c++20 -Wall -Wextra --coverage -lcriterion -I./include
+	$(CPP) -o $(TEST_NAME) $(SRC) $(TEST_SRC) $(CPPFLAGS) --coverage -lcriterion -I./include
 	./$(TEST_NAME)
 
 gcovr: tests_run

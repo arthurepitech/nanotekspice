@@ -4,12 +4,12 @@
 ** File description:
 ** test_OrGate
 */
-
 #include "../../include/components/OrGate.hpp"
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
 
-Test(OrGateConstructor, OrGate) {
+Test(OrGateConstructor, OrGate)
+{
     nts::OrGate orGate;
 
     cr_assert_eq(orGate.getPinState(1), nts::Undefined);
@@ -17,34 +17,38 @@ Test(OrGateConstructor, OrGate) {
     cr_assert_eq(orGate.getPinState(3), nts::Undefined);
 }
 
-Test(OrGateCompute, OrGate) {
+Test(OrGateCompute, AllInputsTrue)
+{
     nts::OrGate orGate;
+    orGate.setPinState(1, nts::True);
+    orGate.setPinState(2, nts::True);
+    cr_assert_eq(orGate.compute(3), nts::True);
+    cr_assert_eq(orGate.getPinState(3), nts::True);
+}
 
-    CR_SECTION_("All inputs TRUE") {
-        orGate.setPinState(1, nts::True);
-        orGate.setPinState(2, nts::True);
-        cr_assert_eq(orGate.compute(3), nts::True);
-        cr_assert_eq(orGate.getPinState(3), nts::True);
-    }
+Test(OrGateCompute, OneInputTrue)
+{
+    nts::OrGate orGate;
+    orGate.setPinState(1, nts::False);
+    orGate.setPinState(2, nts::True);
+    cr_assert_eq(orGate.compute(3), nts::True);
+    cr_assert_eq(orGate.getPinState(3), nts::True);
+}
 
-    CR_SECTION_("One input TRUE") {
-        orGate.setPinState(1, nts::False);
-        orGate.setPinState(2, nts::True);
-        cr_assert_eq(orGate.compute(3), nts::True);
-        cr_assert_eq(orGate.getPinState(3), nts::True);
-    }
+Test(OrGateCompute, AllInputsFalse)
+{
+    nts::OrGate orGate;
+    orGate.setPinState(1, nts::False);
+    orGate.setPinState(2, nts::False);
+    cr_assert_eq(orGate.compute(3), nts::False);
+    cr_assert_eq(orGate.getPinState(3), nts::False);
+}
 
-    CR_SECTION_("All inputs FALSE") {
-        orGate.setPinState(1, nts::False);
-        orGate.setPinState(2, nts::False);
-        cr_assert_eq(orGate.compute(3), nts::False);
-        cr_assert_eq(orGate.getPinState(3), nts::False);
-    }
-
-    CR_SECTION_("One input Undefined") {
-        orGate.setPinState(1, nts::Undefined);
-        orGate.setPinState(2, nts::False);
-        cr_assert_eq(orGate.compute(3), nts::Undefined);
-        cr_assert_eq(orGate.getPinState(3), nts::Undefined);
-    }
+Test(OrGateCompute, OneInputUndefined)
+{
+    nts::OrGate orGate;
+    orGate.setPinState(1, nts::Undefined);
+    orGate.setPinState(2, nts::False);
+    cr_assert_eq(orGate.compute(3), nts::Undefined);
+    cr_assert_eq(orGate.getPinState(3), nts::Undefined);
 }

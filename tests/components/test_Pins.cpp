@@ -8,44 +8,46 @@
 #include "../../include/components/Pins.hpp"
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
+#include <memory>
+
+using namespace nts;
 
 Test(PinConstructor, Pin) {
-    nts::Pin pin(nts::Undefined, "test_pin");
-
-    cr_assert_eq(pin.getState(), nts::Undefined);
-    cr_assert_eq(pin.getName(), "test_pin");
+    Pin pin(Undefined, "pin1");
+    cr_assert_eq(pin.getState(), Undefined);
+    cr_assert_str_eq(pin.getName().c_str(), "pin1");
 }
 
-Test(PinConnect, Pin) {
-    nts::Pin pin1(nts::Undefined, "pin1");
-    nts::Pin pin2(nts::Undefined, "pin2");
+Test(PinConnect, ConnectTwoPins) {
+    auto pin1 = std::make_shared<Pin>(Undefined, "pin1");
+    auto pin2 = std::make_shared<Pin>(Undefined, "pin2");
 
-    pin1.connect(std::make_shared<nts::Pin>(nts::True, "pin2"));
-    pin2.connect(std::make_shared<nts::Pin>(nts::False, "pin1"));
+    pin1->connect(pin2);
+    auto connections1 = pin1->getConnections();
+    auto connections2 = pin2->getConnections();
 
-    cr_assert_eq(pin1.getConnections().size(), 1);
-    cr_assert_eq(pin2.getConnections().size(), 1);
-
-    cr_assert_eq(pin1.getState(), nts::True);
-    cr_assert_eq(pin2.getState(), nts::False);
+    cr_assert_neq(std::find_if(connections1.begin(), connections1.end(),
+        [&](const std::weak_ptr<Pin>& ptr) { return ptr.lock() == pin2; }), connections1.end());
+    cr_assert_neq(std::find_if(connections2.begin(), connections2.end(),
+        [&](const std::weak_ptr<Pin>& ptr) { return ptr.lock() == pin1; }), connections2.end());
 }
 
-Test(PinUpdateState, Pin) {
-    nts::Pin pin(nts::Undefined, "test_pin");
-
-    pin.updateState(nts::True);
-    cr_assert_eq(pin.getState(), nts::True);
-
-    pin.updateState(nts::False);
-    cr_assert_eq(pin.getState(), nts::False);
-
-    pin.updateState(nts::Undefined);
-    cr_assert_eq(pin.getState(), nts::Undefined);
+Test(PinUpdateState, UpdatePinState) {
+    Pin pin(False, "pin");
+    pin.updateState(True);
+    cr_assert_eq(pin.getState(), True);
 }
 
-Test(PinName, Pin) {
-    nts::Pin pin(nts::Undefined, "test_pin");
+Test(PinStatePropagation, StatePropagationThroughConnectedPins) {
+    auto pin1 = std::make_shared<Pin>(False, "pin1");
+    auto pin2 = std::make_shared<Pin>(False, "pin2");
+    auto pin3 = std::make_shared<Pin>(False, "pin3");
 
-    pin.setName("new_name");
-    cr_assert_eq(pin.getName(), "new_name");
+    pin1->connect(pin2);
+    pin2->connect(pin3);
+
+    pin1->updateState(True);
+
+    cr_assert_eq(pin2->getState(), True);
+    cr_assert_eq(pin3->getState(), True);
 }

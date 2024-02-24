@@ -9,3 +9,4 @@ nanotekspice
 compile_commands.json
 *.gcno
 log.bin
+test_log.bin

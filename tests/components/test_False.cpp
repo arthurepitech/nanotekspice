@@ -12,7 +12,7 @@
 Test(FalsConstructor, Fals) {
     nts::Fals fals;
 
-    cr_assert_eq(fals.getPinState(1), nts::Undefined);
+    cr_assert_eq(fals.getPinState(1), nts::False);
 }
 
 Test(FalsCompute, Fals) {

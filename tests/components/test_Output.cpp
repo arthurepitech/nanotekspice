@@ -9,26 +9,28 @@
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
 
-Test(OutputConstructor, Output) {
+Test(OutputConstructor, Output)
+{
     nts::Output output;
-
     cr_assert_eq(output.getPinState(1), nts::Undefined);
 }
 
-Test(OutputCompute, Output) {
+Test(OutputCompute, StateIsUndefined)
+{
     nts::Output output;
+    cr_assert_eq(output.compute(1), nts::Undefined);
+}
 
-    CR_SECTION_("State is Undefined") {
-        cr_assert_eq(output.compute(1), nts::Undefined);
-    }
+Test(OutputCompute, StateIsTrue)
+{
+    nts::Output output;
+    output.setPinState(1, nts::True);
+    cr_assert_eq(output.compute(1), nts::True);
+}
 
-    CR_SECTION_("State is True") {
-        output.setPinState(1, nts::True);
-        cr_assert_eq(output.compute(1), nts::True);
-    }
-
-    CR_SECTION_("State is False") {
-        output.setPinState(1, nts::False);
-        cr_assert_eq(output.compute(1), nts::False);
-    }
+Test(OutputCompute, StateIsFalse)
+{
+    nts::Output output;
+    output.setPinState(1, nts::False);
+    cr_assert_eq(output.compute(1), nts::False);
 }
