@@ -35,15 +35,15 @@ SRC			=	src/initializeCircuit.cpp		\
 				src/gates/XorGate4030.cpp		\
 
 TEST_SRC	=	tests/components/test_AComponent.cpp		\
-				tests/gates/test_AndGate.cpp				\
-				tests/gates/test_OrGate.cpp					\
+				tests/gates/test_AndGate4081.cpp				\
+				tests/gates/test_OrGate4071.cpp					\
 				tests/test_Circuit.cpp			\
 				tests/test_ErrorManager.cpp		\
 				tests/test_Parser.cpp			\
 				tests/test_initializeCircuit.cpp	\
 
 CPP			=	g++
-CPPFLAGS	=	-std=c++20 -Wall -Wextra 
+CPPFLAGS	=	-std=c++20 -Wall -Wextra
 
 COV_DIR		=	tests/gcovr
 
