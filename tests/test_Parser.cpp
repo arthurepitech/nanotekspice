@@ -11,55 +11,115 @@
 #include "../include/Circuit.hpp"
 #include "../include/ErrorManager.hpp"
 #include <fstream>
+#include <cstdio>
 
-using namespace nts;
-
-Test(parser_tests, constructor) {
-    Circuit circuit;
-    ErrorManager errorManager;
-    Parser parser(circuit, errorManager);
-
-    try {
-        parser.parseFile("tests/configs/valid_config.nts");
-    } catch (const std::exception& e) {
-        cr_assert_fail("Le constructeur ne devrait pas lever d'exception.");
-    }
+// Helper function to create a temporary file with content
+std::string createTempFile(const std::string& content, const std::string& extension = ".nts") {
+    std::string filename = std::tmpnam(nullptr) + extension; // In actual use, prefer a more secure temp file creation method
+    std::ofstream out(filename);
+    out << content;
+    out.close();
+    return filename;
 }
 
-Test(parser_tests, parse_nonexistent_file) {
-    Circuit circuit;
+// Helper function to remove a file
+void removeTempFile(const std::string& filename) {
+    std::remove(filename.c_str());
+}
+
+// Successful parsing test
+Test(Parser, SuccessfulParse) {
+    nts::Circuit circuit;
+    ErrorManager errorManager;
+    Parser parser(circuit, errorManager);
+    std::string fileContent = 
+        "# This is a comment\n"
+        ".chipsets:\n"
+        "input i0\n"
+        "output s\n"
+        ".links:\n"
+        "i0:1 s:1\n";
+    std::string tempFileName = createTempFile(fileContent);
+    
+    parser.parseFile(tempFileName);
+    removeTempFile(tempFileName);
+    
+    cr_expect(errorManager.hasErrors() == false, "There should be no errors.");
+}
+
+// File not found test
+Test(Parser, FileNotFound) {
+    nts::Circuit circuit;
     ErrorManager errorManager;
     Parser parser(circuit, errorManager);
 
     parser.parseFile("nonexistent_file.nts");
-    cr_expect(errorManager.hasErrors(), "ErrorManager devrait avoir des erreurs après avoir tenté de parser un fichier inexistant.");
+    
+    cr_expect(errorManager.hasErrors() == true, "Error should be reported for non-existent file.");
 }
 
-Test(parser_tests, parse_empty_file) {
-    std::ofstream outfile("empty_test_file.nts");
-    outfile.close();
-
-    Circuit circuit;
+// Wrong file extension test
+Test(Parser, WrongFileExtension) {
+    nts::Circuit circuit;
     ErrorManager errorManager;
     Parser parser(circuit, errorManager);
-
-    parser.parseFile("empty_test_file.nts");
-    cr_expect_not(errorManager.hasErrors(), "ErrorManager ne devrait pas avoir d'erreurs après le parsing d'un fichier vide.");
-
-    std::remove("empty_test_file.nts");
+    std::string tempFileName = createTempFile("", ".txt");
+    
+    parser.parseFile(tempFileName);
+    removeTempFile(tempFileName);
+    
+    cr_expect(errorManager.hasErrors() == true, "Error should be reported for wrong file extension.");
 }
 
-Test(parser_tests, parse_file_with_comments) {
-    std::ofstream outfile("comment_test_file.nts");
-    outfile << "# Ceci est un commentaire" << std::endl;
-    outfile.close();
-
-    Circuit circuit;
+// Duplicate component name test
+Test(Parser, DuplicateComponentName) {
+    nts::Circuit circuit;
     ErrorManager errorManager;
     Parser parser(circuit, errorManager);
+    std::string fileContent = 
+        ".chipsets:\n"
+        "input i0\n"
+        "input i0\n"; // Duplicate name
+    std::string tempFileName = createTempFile(fileContent);
+    
+    parser.parseFile(tempFileName);
+    removeTempFile(tempFileName);
+    
+    cr_expect(errorManager.hasErrors() == true, "Error should be reported for duplicate component name.");
+}
 
-    parser.parseFile("comment_test_file.nts");
-    cr_expect_not(errorManager.hasErrors(), "ErrorManager ne devrait pas avoir d'erreurs après le parsing d'un fichier contenant uniquement des commentaires.");
+// Invalid line format in chipsets and links
+Test(Parser, InvalidLineFormat) {
+    nts::Circuit circuit;
+    ErrorManager errorManager;
+    Parser parser(circuit, errorManager);
+    std::string fileContent = 
+        ".chipsets:\n"
+        "invalid chipset line\n"
+        ".links:\n"
+        "invalid link line\n";
+    std::string tempFileName = createTempFile(fileContent);
+    
+    parser.parseFile(tempFileName);
+    removeTempFile(tempFileName);
+    
+    cr_expect(errorManager.hasErrors() == true, "Error should be reported for invalid line format.");
+}
 
-    std::remove("comment_test_file.nts");
+// Link to nonexistent component
+Test(Parser, LinkToNonexistentComponent) {
+    nts::Circuit circuit;
+    ErrorManager errorManager;
+    Parser parser(circuit, errorManager);
+    std::string fileContent = 
+        ".chipsets:\n"
+        "input i0\n"
+        ".links:\n"
+        "i0:1 s:1\n"; // 's' does not exist
+    std::string tempFileName = createTempFile(fileContent);
+    
+    parser.parseFile(tempFileName);
+    removeTempFile(tempFileName);
+    
+    cr_expect(errorManager.hasErrors() == true, "Error should be reported for linking to a nonexistent component.");
 }
