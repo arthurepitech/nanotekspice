@@ -35,6 +35,17 @@ SRC			=	src/initializeCircuit.cpp		\
 				src/gates/XorGate4030.cpp		\
 
 TEST_SRC	=	tests/components/test_AComponent.cpp		\
+				tests/components/test_AndGate.cpp			\
+				tests/components/test_Clock.cpp				\
+				tests/components/test_False.cpp				\
+				tests/components/test_input.cpp				\
+				tests/components/test_logger.cpp			\
+				tests/components/test_NotGate.cpp			\
+				tests/components/test_OrGate.cpp			\
+				tests/components/test_Output.cpp			\
+				tests/components/test_Pins.cpp				\
+				tests/components/test_True.cpp				\
+				tests/components/test_XorGate.cpp			\
 				tests/gates/test_AndGate4081.cpp				\
 				tests/gates/test_OrGate4071.cpp					\
 				tests/test_Circuit.cpp			\

@@ -23,4 +23,3 @@ Tristate Fals::compute(std::size_t pin) {
     }
     return False;
 }
-
