@@ -19,8 +19,8 @@ Clock::~Clock() {
 
 Tristate Clock::compute(std::size_t pin) {
     if (getPinState(pin) == Undefined) {
-        setPinState(pin, Undefined);
-        return Undefined;
+        setPinState(pin, False);
+        return False;
     } else if (getPinState(pin) == True) {
         setPinState(pin, False);
         return False;
