@@ -10,7 +10,8 @@
 #include "../include/Parser.hpp"
 #include "../include/ErrorManager.hpp"
 
-nts::Circuit initializeCircuit(int argc, char** argv) {
+nts::Circuit initializeCircuit(int argc, char** argv)
+{
     if (argc != 2) {
         std::cerr << "Usage: " << argv[0] << " [configuration_file]" << std::endl;
         exit(84);

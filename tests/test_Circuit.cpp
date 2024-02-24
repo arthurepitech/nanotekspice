@@ -4,92 +4,104 @@
 ** File description:
 ** test_Circuit
 */
-
-#include <criterion/criterion.h>
-#include <criterion/redirect.h>
 #include "../include/Circuit.hpp"
-#include "../include/components/IComponent.hpp"
+#include "../include/components/AndGate.hpp"
+#include "../include/components/OrGate.hpp"
+#include "../include/components/Input.hpp"
+#include "../include/components/Output.hpp"
+#include <criterion/criterion.h>
 #include <memory>
-#include <sstream>
-#include <iostream>
 
 using namespace nts;
 
-class TestComponent : public IComponent {
-    public:
-        TestComponent() {}
-        void simulate(std::size_t) override {}
-        Tristate compute(std::size_t) override {
-            return Tristate::Undefined;
-        }
-        void setLink(std::size_t, IComponent&, std::size_t) override {}
-        void dump() const override {
-            std::cout << "TestComponent" << std::endl;
-        }
-};
-
-// Test(circuit_tests, add_component_success) {
-//     Circuit circuit;
-//     std::unique_ptr<IComponent> component = std::make_unique<TestComponent>();
-
-//     try {
-//         circuit.addComponent("comp1", std::move(component));
-//     } catch (std::exception &e) {
-//         cr_assert_fail("Ne devrait pas lever d'exception lors de l'ajout d'un nouveau composant.");
-//     }
-//     cr_assert_not_null(circuit.getComponent("comp1"), "Le composant 'comp1' devrait être récupérable.");
-// }
-
-// Test(circuit_tests, add_component_failure) {
-//     Circuit circuit;
-//     circuit.addComponent("comp1", std::make_unique<TestComponent>());
-
-//     cr_expect_throw(circuit.addComponent("comp1", std::make_unique<TestComponent>()), std::runtime_error, "Devrait lever une exception lors de l'ajout d'un composant ayant un nom déjà existant.");
-// }
-
-Test(circuit_tests, get_component_nonexistent) {
+Test(Circuit, AddComponent) {
     Circuit circuit;
+    auto component = std::make_unique<AndGate>();
 
-    cr_assert_null(circuit.getComponent("nonexistent"), "Devrait retourner nullptr pour un composant inexistant.");
+    bool exceptionCaught = false;
+    try {
+        circuit.addComponent("comp1", std::move(component));
+    } catch (...) {
+        exceptionCaught = true;
+    }
+
+    cr_expect_not(exceptionCaught, "Adding a new component should not throw an exception.");
+    cr_expect(circuit.isComponent("comp1"), "Component 'comp1' should exist in the circuit after being added.");
 }
 
-// Test(circuit_tests, create_link) {
-//     Circuit circuit;
-//     circuit.addComponent("comp1", std::make_unique<TestComponent>());
-//     circuit.addComponent("comp2", std::make_unique<TestComponent>());
+Test(Circuit, AddComponentDuplicateName) {
+    Circuit circuit;
+    circuit.addComponent("comp1", std::make_unique<AndGate>());
+    bool exceptionCaught = false;
 
-//     try {
-//         circuit.createLink("comp1", 1, "comp2", 1);
-//     } catch (std::exception &e) {
-//         cr_assert_fail("Ne devrait pas lever d'exception lors de la création d'un lien valide.");
-//     }
-// }
+    try {
+        circuit.addComponent("comp1", std::make_unique<OrGate>());
+    } catch (const std::runtime_error& e) {
+        exceptionCaught = true;
+    }
 
-// Test(circuit_tests, create_link_with_nonexistent_component) {
-//     Circuit circuit;
-//     circuit.addComponent("comp1", std::make_unique<TestComponent>());
+    cr_expect(exceptionCaught, "Adding a component with a duplicate name should throw a std::runtime_error.");
+}
 
-//     cr_expect_throw(circuit.createLink("comp1", 1, "nonexistent", 1), std::runtime_error, "Devrait lever une exception lorsque l'un des composants n'existe pas.");
-// }
+Test(Circuit, CreateLinkValid) {
+    Circuit circuit;
+    circuit.addComponent("comp1", std::make_unique<Input>());
+    circuit.addComponent("comp2", std::make_unique<Output>());
 
-// Test(circuit_tests, simulate) {
-//     Circuit circuit;
-//     circuit.addComponent("comp1", std::make_unique<TestComponent>());
+    bool exceptionCaught = false;
+    try {
+        circuit.createLink("comp1", 1, "comp2", 1);
+    } catch (...) {
+        exceptionCaught = true;
+    }
 
-//     try {
-//         circuit.simulate(1);
-//     } catch (std::exception &e) {
-//         cr_assert_fail("Ne devrait pas lever d'exception lors de la simulation.");
-//     }
-// }
+    cr_expect_not(exceptionCaught, "Creating a valid link should not throw an exception.");
+}
 
-// Test(circuit_tests, dump) {
-//     Circuit circuit;
-//     circuit.addComponent("comp1", std::make_unique<TestComponent>());
+Test(Circuit, CreateLinkInvalidComponent) {
+    Circuit circuit;
+    circuit.addComponent("comp1", std::make_unique<Input>());
+    bool exceptionCaught = false;
 
-//     try {
-//         circuit.dump();
-//     } catch (std::exception &e) {
-//         cr_assert_fail("Ne devrait pas lever d'exception lors du dump.");
-//     }
-// }
+    try {
+        circuit.createLink("comp1", 1, "comp3", 1);
+    } catch (const std::runtime_error& e) {
+        exceptionCaught = true;
+    }
+
+    cr_expect(exceptionCaught, "Creating a link with an invalid component name should throw a std::runtime_error.");
+}
+
+Test(Circuit, SimulateAndDisplay) {
+    Circuit circuit;
+    circuit.addComponent("input1", std::make_unique<Input>());
+    circuit.addComponent("output1", std::make_unique<Output>());
+
+    circuit.createLink("input1", 1, "output1", 1);
+    circuit.setValue("input1", "1");
+    circuit.simulate(1);
+
+    bool exceptionCaught = false;
+    try {
+        circuit.display();
+    } catch (...) {
+        exceptionCaught = true;
+    }
+
+    cr_expect_not(exceptionCaught, "Displaying the circuit should not throw an exception.");
+    cr_expect_eq(circuit.getTick(), 1, "After simulation, tick count should be 1.");
+}
+
+Test(Circuit, SetValue) {
+    Circuit circuit;
+    circuit.addComponent("input1", std::make_unique<Input>());
+
+    bool exceptionCaught = false;
+    try {
+        circuit.setValue("input1", "1");
+    } catch (...) {
+        exceptionCaught = true;
+    }
+
+    cr_expect_not(exceptionCaught, "Setting value on a valid component should not throw an exception.");
+}

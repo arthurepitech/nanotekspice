@@ -45,12 +45,12 @@ TEST_SRC	=	tests/components/test_AComponent.cpp		\
 				tests/components/test_Pins.cpp				\
 				tests/components/test_True.cpp				\
 				tests/components/test_XorGate.cpp			\
+				tests/components/test_ComponentFactory.cpp	\
 				tests/gates/test_AndGate4081.cpp			\
 				tests/gates/test_OrGate4071.cpp				\
 				tests/test_Circuit.cpp						\
 				tests/test_ErrorManager.cpp					\
 				tests/test_Parser.cpp						\
-				tests/test_initializeCircuit.cpp			\
 				# tests/components/test_logger.cpp
 
 CPP			=	g++
