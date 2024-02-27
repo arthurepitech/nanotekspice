@@ -41,11 +41,14 @@ namespace nts {
     void Circuit::simulate(std::size_t tick) {
         addTick(tick);
         for (auto& [name, component] : _components) {
+            if (_to_change_at_next_simulate.find(name) != _to_change_at_next_simulate.end()) {
+                component->setPinState(1, _to_change_at_next_simulate[name] == "1" ? True : (_to_change_at_next_simulate[name] == "0" ? False : Undefined));
+                _to_change_at_next_simulate.erase(name);
+                continue;
+            }
             component->simulate(tick);
         }
-        for (const auto& [name, value] : _to_change_at_next_simulate)
-            _components.at(name)->setPinState(1, value == "1" ? True : (value == "0" ? False : Undefined));
-        _to_change_at_next_simulate.clear();
+
     }
 
     void Circuit::dump() const {
