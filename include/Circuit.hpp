@@ -9,6 +9,7 @@
 
 #include "components/IComponent.hpp"
 #include "components/AComponent.hpp"
+#include "components/Pins.hpp"
 #include <string>
 #include <memory>
 #include <unordered_map>
@@ -30,9 +31,11 @@ namespace nts {
             void display() const;
             void loop();
             bool isComponent(const std::string& name) const;
+            void addPinToChangeAtNextSimulate(const std::string& name, const std::string& value);
             void setValue(const std::string& name, const std::string& value);
 
         protected:
+            std::map<std::string, std::string> _to_change_at_next_simulate;
             std::map<std::string, std::unique_ptr<IComponent>> _components;
             std::size_t _tick = 0;
     };

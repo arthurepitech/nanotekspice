@@ -43,6 +43,9 @@ namespace nts {
         for (auto& [name, component] : _components) {
             component->simulate(tick);
         }
+        for (const auto& [name, value] : _to_change_at_next_simulate)
+            _components.at(name)->setPinState(1, value == "1" ? True : (value == "0" ? False : Undefined));
+        _to_change_at_next_simulate.clear();
     }
 
     void Circuit::dump() const {
@@ -117,10 +120,17 @@ namespace nts {
         return false;
     }
 
+    void Circuit::addPinToChangeAtNextSimulate(const std::string& name, const std::string& value) {
+        if (isComponent(name))
+            _to_change_at_next_simulate[name] = value;
+        std::cout << "Component " << name << "will set to" << value << std::endl;
+    }
+
     void Circuit::setValue(const std::string& name, const std::string& value) {
         auto component = getComponent(name);
         if (component == nullptr)
             throw std::runtime_error("Component " + name + " not found.");
         component->setPinState(1, value == "1" ? True : (value == "0" ? False : Undefined));
+        std::cout << "Component " << name << " set to " << value << std::endl;
     }
 }

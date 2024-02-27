@@ -20,7 +20,7 @@ void changeValue(const std::string& command, nts::Circuit& circuit) {
         || circuit.getComponent(name)->getType() == "true"
         || circuit.getComponent(name)->getType() == "false") {
     } else if (value == "0" || value == "1" || value == "U") {
-        circuit.setValue(name, value);
+        circuit.addPinToChangeAtNextSimulate(name, value);
     } else {
         std::cout << "Invalid value" << std::endl;
     }
