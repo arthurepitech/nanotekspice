@@ -53,27 +53,24 @@ NandGate4011::NandGate4011() : AComponent(14, "4011") {
 NandGate4011::~NandGate4011() {
 }
 
+void NandGate4011_change_state(AndGate *gate) {
+    if ((gate->compute(3) == False))
+        gate->setPinState(3, True);
+    else if ((gate->compute(3) == Undefined))
+        gate->setPinState(3, Undefined);
+    else
+        gate->setPinState(3, False);
+}
+
 Tristate NandGate4011::compute(std::size_t pin) {
     if (this->getPinName(pin) != "output") {
         std::cerr << "Invalid output pin And gate 4081." << std::endl;
         return Undefined;
     }
-    if ((_and1.compute(3) == True))
-        _and1.setPinState(3, False);
-    else
-        _and1.setPinState(3, True);
-    if ((_and2.compute(3) == True))
-        _and2.setPinState(3, False);
-    else
-        _and2.setPinState(3, True);
-    if ((_and3.compute(3) == True))
-        _and3.setPinState(3, False);
-    else
-        _and3.setPinState(3, True);
-    if ((_and4.compute(3) == True))
-        _and4.setPinState(3, False);
-    else
-        _and4.setPinState(3, True);
+    NandGate4011_change_state(&_and1);
+    NandGate4011_change_state(&_and2);
+    NandGate4011_change_state(&_and3);
+    NandGate4011_change_state(&_and4);
     return getPinState(pin);
 }
 

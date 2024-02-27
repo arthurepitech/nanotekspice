@@ -53,27 +53,24 @@ NorGate4001::NorGate4001() : AComponent(14, "4001") {
 NorGate4001::~NorGate4001() {
 }
 
+void NorGate4001_change_state(OrGate *gate) {
+    if ((gate->compute(3) == True))
+        gate->setPinState(3, False);
+    else if ((gate->compute(3) == Undefined))
+        gate->setPinState(3, Undefined);
+    else
+        gate->setPinState(3, True);
+}
+
 Tristate NorGate4001::compute(std::size_t pin) {
     if (this->getPinName(pin) != "output") {
         std::cerr << "Invalid output pin Nor gate 4001." << std::endl;
         return Undefined;
     }
-    if ((_or1.compute(3) == True))
-        _or1.setPinState(3, False);
-    else
-        _or1.setPinState(3, True);
-    if ((_or2.compute(3) == True))
-        _or2.setPinState(3, False);
-    else
-        _or2.setPinState(3, True);
-    if ((_or3.compute(3) == True))
-        _or3.setPinState(3, False);
-    else
-        _or3.setPinState(3, True);
-    if ((_or4.compute(3) == True))
-        _or4.setPinState(3, False);
-    else
-        _or4.setPinState(3, True);
+    NorGate4001_change_state(&_or1);
+    NorGate4001_change_state(&_or2);
+    NorGate4001_change_state(&_or3);
+    NorGate4001_change_state(&_or4);
     return getPinState(pin);
 }
 
