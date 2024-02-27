@@ -12,7 +12,7 @@ using namespace nts;
 Output::Output() : AComponent(1, "output") {
     _outputPin = 1;
     setPinState(1, Undefined);
-    setPinName(1, "output");
+    setPinName(1, "out");
 }
 
 Output::~Output() {

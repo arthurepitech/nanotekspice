@@ -82,10 +82,13 @@ namespace nts {
         std::vector<std::pair<std::string, Tristate>> outputs;
         for (const auto& [name, component] : _components) {
             for (std::size_t i = 1; i <= dynamic_cast<AComponent*>(component.get())->_pins.size(); i++) {
-                if (dynamic_cast<AComponent*>(component.get())->getPinName(i) == "output") {
+                if (dynamic_cast<AComponent*>(component.get())->getPinName(i) == "out") {
                     dynamic_cast<AComponent*>(component.get())->UpdateOutputsPin();
                     auto state = dynamic_cast<AComponent*>(component.get())->getPinState(i);
                     outputs.emplace_back(name, state);
+                }
+                if (dynamic_cast<AComponent*>(component.get())->getPinName(i) == "output") {
+                    dynamic_cast<AComponent*>(component.get())->UpdateOutputsPin();
                 }
             }
         }

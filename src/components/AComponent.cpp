@@ -92,7 +92,7 @@ namespace nts {
 
     void AComponent::UpdateOutputsPin() {
         for (std::size_t i = 0; i < _pins.size(); i++) {
-            if (_pins[i]->getName() == "output") {
+            if (_pins[i]->getName() == "out" || _pins[i]->getName() == "output") {
                 _pins[i]->setState(compute(i + 1));
             }
         }
