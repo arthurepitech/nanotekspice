@@ -123,7 +123,6 @@ namespace nts {
     void Circuit::addPinToChangeAtNextSimulate(const std::string& name, const std::string& value) {
         if (isComponent(name))
             _to_change_at_next_simulate[name] = value;
-        std::cout << "Component " << name << "will set to" << value << std::endl;
     }
 
     void Circuit::setValue(const std::string& name, const std::string& value) {
@@ -131,6 +130,5 @@ namespace nts {
         if (component == nullptr)
             throw std::runtime_error("Component " + name + " not found.");
         component->setPinState(1, value == "1" ? True : (value == "0" ? False : Undefined));
-        std::cout << "Component " << name << " set to " << value << std::endl;
     }
 }
