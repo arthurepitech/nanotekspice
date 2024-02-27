@@ -19,6 +19,7 @@ namespace nts {
             void connect(std::shared_ptr<Pin> other);
             void updateState(Tristate newState);
             Tristate getState() const;
+            void setState(Tristate state);
             std::vector<std::weak_ptr<Pin>> getConnections() const;
             std::string getName() const;
             void setName(const std::string& name);

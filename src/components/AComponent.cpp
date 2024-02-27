@@ -86,4 +86,15 @@ namespace nts {
         }
     }
 
+    std::size_t AComponent::getOutputPin() const {
+        return _outputPin;
+    }
+
+    void AComponent::UpdateOutputsPin() {
+        for (std::size_t i = 0; i < _pins.size(); i++) {
+            if (_pins[i]->getName() == "output") {
+                _pins[i]->setState(compute(i + 1));
+            }
+        }
+    }
 }

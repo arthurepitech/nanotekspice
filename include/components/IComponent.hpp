@@ -36,5 +36,7 @@ namespace nts {
 
             virtual void dump() const = 0;
             virtual void dumpLinks() const = 0;
+
+            virtual std::size_t getOutputPin() const = 0;
     };
 }

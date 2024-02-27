@@ -81,9 +81,12 @@ namespace nts {
     std::vector<std::pair<std::string, Tristate>> Circuit::getOutputStates() const {
         std::vector<std::pair<std::string, Tristate>> outputs;
         for (const auto& [name, component] : _components) {
-            if (dynamic_cast<AComponent*>(component.get())->getType() == "output") {
-                auto state = dynamic_cast<AComponent*>(component.get())->getPinState(1);
-                outputs.emplace_back(name, state);
+            for (std::size_t i = 1; i <= dynamic_cast<AComponent*>(component.get())->_pins.size(); i++) {
+                if (dynamic_cast<AComponent*>(component.get())->getPinName(i) == "output") {
+                    dynamic_cast<AComponent*>(component.get())->UpdateOutputsPin();
+                    auto state = dynamic_cast<AComponent*>(component.get())->getPinState(i);
+                    outputs.emplace_back(name, state);
+                }
             }
         }
         return outputs;
@@ -134,4 +137,5 @@ namespace nts {
             throw std::runtime_error("Component " + name + " not found.");
         component->setPinState(1, value == "1" ? True : (value == "0" ? False : Undefined));
     }
+
 }

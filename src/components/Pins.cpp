@@ -40,6 +40,10 @@ namespace nts {
         return _state;
     }
 
+    void Pin::setState(Tristate state) {
+        _state = state;
+    }
+
     void Pin::_notifyConnections(Tristate newState) {
         for (auto& weak_ptr : _connections) {
             if (auto shared_ptr = weak_ptr.lock()) {
