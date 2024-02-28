@@ -18,6 +18,7 @@ class ErrorManager {
         void throwErrorIfAny() const;
         bool wrongExtension(const std::string& filepath);
         bool emptyFile(std::ifstream& file);
+        bool invalidFile(std::ifstream& file);
 
     private:
         std::vector<std::string> errors;
