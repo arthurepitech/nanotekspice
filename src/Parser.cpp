@@ -25,6 +25,10 @@ void Parser::parseFile(const std::string& filepath) {
         errorManager.addError(filepath + " is not a .nts file.");
         return;
     }
+    if (errorManager.emptyFile(file)) {
+        errorManager.addError(filepath + " is empty.");
+        return;
+    }
     std::string line, linetmp;
     while (getline(file, line)) {
         if (line.empty() || line[0] == '#')

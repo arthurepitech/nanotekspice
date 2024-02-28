@@ -33,3 +33,9 @@ bool ErrorManager::wrongExtension(const std::string& filepath) {
         return true;
     return false;
 }
+
+bool ErrorManager::emptyFile(std::ifstream& file) {
+    if (file.peek() == std::ifstream::traits_type::eof())
+        return true;
+    return false;
+}

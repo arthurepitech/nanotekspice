@@ -9,6 +9,7 @@
 
 #include <vector>
 #include <string>
+#include <fstream>
 
 class ErrorManager {
     public:
@@ -16,6 +17,7 @@ class ErrorManager {
         bool hasErrors() const;
         void throwErrorIfAny() const;
         bool wrongExtension(const std::string& filepath);
+        bool emptyFile(std::ifstream& file);
 
     private:
         std::vector<std::string> errors;
