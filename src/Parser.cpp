@@ -76,6 +76,7 @@ void Parser::parseChipsets(std::ifstream& file) {
 void Parser::parseLinks(std::ifstream& file) {
     std::string line;
     while (getline(file, line)) {
+        remove_space(line);
         if (line.empty() || line[0] == '#')
             continue;
         std::istringstream iss(line);
@@ -92,6 +93,15 @@ void Parser::parseLinks(std::ifstream& file) {
             circuit.createLink(name1, std::stoi(pin1), name2, std::stoi(pin2));
         } catch (const std::exception& e) {
             errorManager.addError(e.what());
+        }
+    }
+}
+
+void Parser::remove_space(std::string& str) {
+    for (size_t i = 0; i < str.size(); i++) {
+        if (str[i] == ' ' && str[i + 1] == ' ') {
+            str.erase(i + 1, 1);
+            i--;
         }
     }
 }

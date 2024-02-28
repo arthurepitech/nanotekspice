@@ -12,6 +12,8 @@
 #include "components/ComponentFactory.hpp"
 
 #include <string>
+#include <iostream>
+
 
 class Parser {
     public:
@@ -19,6 +21,7 @@ class Parser {
         void parseFile(const std::string& filepath);
         void parseChipsets(std::ifstream& file);
         void parseLinks(std::ifstream& file);
+        void remove_space(std::string& str);
 
     private:
         nts::Circuit& circuit;

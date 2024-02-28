@@ -1,3 +1,4 @@
+.gitignore
 bootstrap/*
 files/*
 cmake_install.cmake
@@ -10,3 +11,4 @@ compile_commands.json
 *.gcno
 log.bin
 test_log.bin
+*.o
