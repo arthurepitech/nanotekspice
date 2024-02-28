@@ -41,16 +41,17 @@ bool ErrorManager::emptyFile(std::ifstream& file) {
 }
 
 bool ErrorManager::invalidFile(std::ifstream& file) {
-    bool found_chipsets = false;
-    bool found_links = false;
+    int error = 0;
     std::string line;
     while (getline(file, line)) {
         if (line.empty() || line[0] == '#')
             continue;
         if (line.find(".chipsets:") != std::string::npos)
-            found_chipsets = true;
+            error += 1;
         if (line.find(".links:") != std::string::npos)
-            found_links = true;
+            error += 1;
     }
-    return !(found_chipsets && found_links);
+    if (error == 2)
+        return true;
+    return false;
 }
