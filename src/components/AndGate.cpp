@@ -25,16 +25,27 @@ Tristate AndGate::compute(std::size_t pin) {
         return Undefined;
     }
 
-    if (getPinState(1) == Undefined || getPinState(2) == Undefined) {
-        setPinState(_outputPin, Undefined);
-        return Undefined;
-    } else if (getPinState(1) == True && getPinState(2) == True) {
+    if (getPinState(1) == Undefined) {
+        if (getPinState(2) == False) {
+            setPinState(_outputPin, False);
+            return False;
+        } else {
+            setPinState(_outputPin, Undefined);
+            return Undefined;
+        }
+    } else if (getPinState(2) == Undefined) {
+        if (getPinState(1) == False) {
+            setPinState(_outputPin, False);
+            return False;
+        } else {
+            setPinState(_outputPin, Undefined);
+            return Undefined;
+        }
+    } else if (getPinState(1) == getPinState(2) && getPinState(1) == True) {
         setPinState(_outputPin, True);
         return True;
     } else {
         setPinState(_outputPin, False);
         return False;
     }
-
 }
-
