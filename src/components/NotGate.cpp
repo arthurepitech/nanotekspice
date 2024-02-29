@@ -27,8 +27,11 @@ Tristate NotGate::compute(std::size_t pin) {
     if (getPinState(1) == False) {
         setPinState(_outputPin, True);
         return True;
-    } else {
+    } else if (getPinState(1) == True) {
         setPinState(_outputPin, False);
         return False;
+    } else {
+        setPinState(_outputPin, Undefined);
+        return Undefined;
     }
 }
