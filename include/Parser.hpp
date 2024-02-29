@@ -22,6 +22,7 @@ class Parser {
         void parseChipsets(std::ifstream& file);
         void parseLinks(std::ifstream& file);
         void remove_space(std::string& str);
+        bool check_line(const std::string& line);
 
     private:
         nts::Circuit& circuit;

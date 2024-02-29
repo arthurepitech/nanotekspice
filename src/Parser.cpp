@@ -52,7 +52,7 @@ void Parser::parseChipsets(std::ifstream& file) {
     std::string line;
     while (getline(file, line)) {
         remove_space(line);
-        if (line.empty() || line[0] == '#') {
+        if (line.empty() || line[0] == '#' || check_line(line) == false) {
             continue;
         } else if (line.find(".links:") != std::string::npos) {
             file.seekg(-line.length(), std::ios::cur);
@@ -82,7 +82,7 @@ void Parser::parseLinks(std::ifstream& file) {
     std::string line;
     while (getline(file, line)) {
         remove_space(line);
-        if (line.empty() || line[0] == '#')
+        if (line.empty() || line[0] == '#' || check_line(line) == false)
             continue;
         std::istringstream iss(line);
         std::string name1, pin1, name2, pin2;
@@ -109,4 +109,17 @@ void Parser::remove_space(std::string& str) {
             i--;
         }
     }
+}
+
+bool Parser::check_line(const std::string& str) {
+    int space = 0;
+    for (size_t i = 0; i < str.size(); i++) {
+        if (str[i] == ' ') {
+            space++;
+            if (space > 1) {
+                return false;
+            }
+        }
+    }
+    return true;
 }
