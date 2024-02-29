@@ -40,7 +40,8 @@ bool ErrorManager::emptyFile(std::ifstream& file) {
     return false;
 }
 
-bool ErrorManager::invalidFile(std::ifstream& file) {
+bool ErrorManager::invalidFile(const std::string& filepath) {
+    std::ifstream file(filepath);
     int error = 0;
     std::string line;
     while (getline(file, line)) {
@@ -52,6 +53,6 @@ bool ErrorManager::invalidFile(std::ifstream& file) {
             error += 1;
     }
     if (error == 2)
-        return true;
-    return false;
+        return false;
+    return true;
 }

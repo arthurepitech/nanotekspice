@@ -29,10 +29,10 @@ void Parser::parseFile(const std::string& filepath) {
         errorManager.addError(filepath + " is empty.");
         return;
     }
-    // if (errorManager.invalidFile(file)) {
-    //     errorManager.addError(filepath + " is invalid.");
-    //     return;
-    // }
+    if (errorManager.invalidFile(filepath)) {
+        errorManager.addError(filepath + " is invalid because it does not contain .chipsets and .links.");
+        return;
+    }
     std::string line, linetmp;
     while (getline(file, line)) {
         if (line.empty() || line[0] == '#')
