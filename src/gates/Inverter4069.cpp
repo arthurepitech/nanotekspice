@@ -42,12 +42,12 @@ Inverter4069::Inverter4069() : AComponent(14, "4069") {
     setLink(4, _not2, 2);
     setLink(5, _not3, 1);
     setLink(6, _not3, 2);
-    setLink(8, _not4, 1);
-    setLink(9, _not4, 2);
-    setLink(10, _not5, 1);
-    setLink(11, _not5, 2);
-    setLink(12, _not6, 1);
-    setLink(13, _not6, 2);
+    setLink(8, _not4, 2);
+    setLink(9, _not4, 1);
+    setLink(10, _not5, 2);
+    setLink(11, _not5, 1);
+    setLink(12, _not6, 2);
+    setLink(13, _not6, 1);
 }
 
 Inverter4069::~Inverter4069() {
