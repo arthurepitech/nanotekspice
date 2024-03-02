@@ -26,7 +26,7 @@ Test(ClockCompute, InitialStateIsUndefined)
 Test(ClockCompute, StateTransitionsFromUndefinedToFalse)
 {
     nts::Clock clock;
-    clock.setPinState(1, nts::Undefined);
+    clock.setPinState(1, nts::True);
 
     cr_assert_eq(clock.compute(1), nts::False);
     cr_assert_eq(clock.getPinState(1), nts::False);

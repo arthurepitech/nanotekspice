@@ -19,7 +19,7 @@ Test(NotGateConstructor, NotGate)
 Test(NotGateCompute, InputStateIsUndefined)
 {
     nts::NotGate notGate;
-    cr_assert_eq(notGate.compute(2), nts::False);
+    cr_assert_eq(notGate.compute(2), nts::Undefined);
 }
 
 Test(NotGateCompute, InputStateIsTrue)
