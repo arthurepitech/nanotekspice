@@ -11,10 +11,20 @@ using namespace nts;
 
 Logger::Logger() : AComponent(10, "logger"), _logFile("./log.bin", std::ios::app) {
     _outputPin = 9;
+    setPinName(1, "input");
+    setPinName(2, "input");
+    setPinName(3, "input");
+    setPinName(4, "input");
+    setPinName(5, "input");
+    setPinName(6, "input");
+    setPinName(7, "input");
+    setPinName(8, "input");
+    setPinName(9, "clock");
+    setPinName(10, "input");
 }
 
 Logger::~Logger() {
-    if(_logFile.is_open()) {
+    if (_logFile.is_open()) {
         _logFile.close();
     }
 }
@@ -31,7 +41,7 @@ Tristate Logger::compute(std::size_t pin) {
                 valueToLog |= (1 << (i - 1));
         }
         if (_previousClockState == False && getPinState(9) == True) {
-            _logFile << valueToLog;
+            _logFile << valueToLog << std::endl;
             _logFile.flush();
         }
     }
