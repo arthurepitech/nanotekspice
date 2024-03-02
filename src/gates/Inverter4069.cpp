@@ -69,6 +69,6 @@ Tristate Inverter4069::compute(std::size_t pin) {
 
 void Inverter4069::simulate(std::size_t tick) {
     for (std::size_t i = 0; i < tick; i++) {
-        compute(3);
+        compute(2);
     }
 }
