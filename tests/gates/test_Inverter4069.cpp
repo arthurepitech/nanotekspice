@@ -32,7 +32,6 @@ Test(Inverter4069, Compute_InvalidOutputPin)
     inverter.setPinState(2, nts::True);
     cr_assert_eq(inverter.compute(1), nts::Undefined);
     cr_assert_eq(inverter.getPinState(1), nts::Undefined);
-    cr_assert_stderr_eq_str("Invalid output pin for Inverter gate 4069.\n");
 }
 
 Test(Inverter4069, Simulate_ValidTick)

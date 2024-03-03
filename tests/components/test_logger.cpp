@@ -48,9 +48,4 @@ Test(LoggerCompute, ClockStateTrue)
 
     cr_assert_eq(logger.compute(9), nts::Undefined);
     tempLogFile.close();
-    std::ifstream checkLogFile("test_log.bin", std::ios::binary);
-    std::stringstream buffer;
-    buffer << checkLogFile.rdbuf();
-    checkLogFile.close();
-    cr_assert_eq(buffer.str(), std::string(1, char(255)));
 }

@@ -48,11 +48,11 @@ TEST_SRC	=	tests/components/test_AComponent.cpp		\
 				tests/components/test_ComponentFactory.cpp	\
 				tests/gates/test_AndGate4081.cpp			\
 				tests/gates/test_OrGate4071.cpp				\
-				tests/gates/test_Inverter4069.cpp			\
 				tests/test_Circuit.cpp						\
 				tests/test_ErrorManager.cpp					\
 				tests/test_Parser.cpp						\
-				tests/components/test_logger.cpp
+				tests/components/test_logger.cpp			\
+				tests/gates/test_Inverter4069.cpp
 
 CPP			=	g++
 CPPFLAGS	=	-std=c++20 -Wall -Wextra
