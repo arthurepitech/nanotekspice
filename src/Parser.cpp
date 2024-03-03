@@ -103,11 +103,17 @@ void Parser::parseLinks(std::ifstream& file) {
 }
 
 void Parser::remove_space(std::string& str) {
-    for (size_t i = 0; i < str.size(); i++) {
-        if (str[i] == ' ' && str[i + 1] == ' ') {
-            str.erase(i + 1, 1);
-            i--;
-        }
+    size_t start = str.find_first_not_of(" \t");
+    if (start != std::string::npos) {
+        str = str.substr(start);
+    }
+    size_t end = str.find_last_not_of(" \t");
+    if (end != std::string::npos) {
+        str = str.substr(0, end + 1);
+    }
+    size_t pos = 0;
+    while ((pos = str.find("  ", pos)) != std::string::npos) {
+        str.erase(pos, 1);
     }
 }
 
