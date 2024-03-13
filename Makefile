@@ -88,6 +88,7 @@ gcovr: tests_run
 	@rm -rf $(COV_DIR)/coverage.*
 	@@mkdir -p $(COV_DIR)
 	@@gcovr --exclude tests/ --sort-uncovered --print-summary --html --html-details -o $(COV_DIR)/coverage.html
+	@@gcovr --exclude tests/ --sort-uncovered --print-summary --xml -o $(COV_DIR)/coverage.xml
 	@@make clean
 
 gcovr-reload: tests_run
