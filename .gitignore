@@ -12,3 +12,6 @@ compile_commands.json
 log.bin
 test_log.bin
 *.o
+*.a
+*.gcda
+unit_tests
